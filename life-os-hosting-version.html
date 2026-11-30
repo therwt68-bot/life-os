@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="caramel">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#14100c" />
+<meta name="description" content="Life OS — نظامك الشخصي لتنظيم اليوم والصلاة والمهام والفلوس والصحة" />
+<link rel="icon" href="data:," />
+<link rel="manifest" id="manifestLink" />
+<title>Life OS — نسخة الاستضافة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --radius:14px;
+  color-scheme:dark;
+}
+[data-theme="caramel"]{--bg:#14100c;--bg2:#1c1712;--card:#211a14;--card2:#2a2119;--line:#3a2f24;--txt:#f3ead9;--muted:#b8a88f;--acc:#d29a52;--acc2:#a9742f;--accTxt:#1c130a;--good:#7fc97f;--bad:#e07a6a;--chip:#2e251b}
+[data-theme="forest"]{--bg:#0d1512;--bg2:#122019;--card:#16241c;--card2:#1d2f24;--line:#2a4433;--txt:#e6f2e7;--muted:#9db8a4;--acc:#5fbf7f;--acc2:#3d9a5c;--accTxt:#08130c;--good:#7fc97f;--bad:#e07a6a;--chip:#1f3527}
+[data-theme="ocean"]{--bg:#0b1220;--bg2:#0f1a2e;--card:#132238;--card2:#1a2c47;--line:#27405f;--txt:#e4edf8;--muted:#9db2cc;--acc:#4fa3e3;--acc2:#2f7fc0;--accTxt:#071423;--good:#7fc97f;--bad:#e07a6a;--chip:#1c3049}
+[data-theme="sand"]{--bg:#f4ecdc;--bg2:#efe3cb;--card:#fbf6ea;--card2:#f3ead6;--line:#ddcdaa;--txt:#33291a;--muted:#7a6a4d;--acc:#b07d2b;--acc2:#8f641f;--accTxt:#fff8ea;--good:#3d8a3d;--bad:#c04a38;--chip:#eee1c4;color-scheme:light}
+[data-theme="rose"]{--bg:#180d13;--bg2:#21121b;--card:#281824;--card2:#332030;--line:#4a2c40;--txt:#f7e8f1;--muted:#c4a3b8;--acc:#e07ba7;--acc2:#bd4f83;--accTxt:#200a16;--good:#7fc97f;--bad:#e07a6a;--chip:#382233}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.65;-webkit-tap-highlight-color:transparent}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:1rem;color:var(--txt);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.wrap{max-width:1060px;margin:0 auto;padding:1.25rem 1rem 7rem}
+.view{display:none}.view.on{display:flex;flex-direction:column;gap:1.25rem}
+.view>.card,.view>.countdown,.view>.idea,.view>.hero{margin-top:0}
+.view .grid{gap:1.25rem}
+.view .grid .card{margin-top:0;height:100%}
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1060px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.brand{font-family:"Space Grotesk","IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:.5px}
+.brand span{color:var(--acc)}
+.top-actions{margin-inline-start:auto;display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;min-height:2.5rem}
+.btn:hover{border-color:var(--acc)}
+.btn.acc{background:var(--acc);color:var(--accTxt);border-color:var(--acc)}
+.btn.acc:hover{background:var(--acc2)}
+.btn.ghost{background:transparent}
+.btn.small{min-height:2.25rem;padding:.3rem .8rem;font-size:.85rem}
+.btn.danger{color:var(--bad)}
+.swatches{display:flex;gap:.45rem;align-items:center}
+.swatch{width:2.25rem;height:2.25rem;border-radius:50%;border:2px solid var(--line);padding:0;min-height:2.25rem}
+.swatch.on{border-color:var(--txt);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.hero{padding:1.4rem 0 .4rem}
+.hero h1{font-size:1.9rem;line-height:1.3;margin:.2rem 0 .3rem;font-weight:700}
+.hero p{color:var(--muted);margin:0;max-width:60ch}
+.date-line{color:var(--acc);font-weight:600;font-size:.95rem}
+.grid{display:grid;gap:1.25rem}
+@media(min-width:820px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;margin-top:1.25rem}
+.card>*:first-child{margin-top:0}.card>*:last-child{margin-bottom:0}
+.section-gap{margin-top:1.25rem}
+.item-actions{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin-top:.45rem}
+.item-actions .btn{min-height:2.1rem}
+.editing-banner{display:none;background:color-mix(in srgb,var(--acc) 16%,transparent);border:1px solid var(--acc);border-radius:10px;padding:.55rem .8rem;font-size:.9rem;margin-bottom:.7rem;align-items:center;gap:.6rem;flex-wrap:wrap}
+.editing-banner.show{display:flex}
+.insight{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:.75rem .9rem;margin-top:.6rem}
+.insight strong{color:var(--acc)}
+.trend{display:flex;gap:.45rem;align-items:end;height:110px;margin-top:.7rem}
+.trend .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;height:100%;justify-content:end;min-width:0}
+.trend .fill{width:100%;max-width:38px;background:var(--acc);border-radius:7px 7px 0 0;min-height:4px}
+.trend .lb{font-size:.72rem;color:var(--muted);text-align:center;white-space:nowrap}
+.trend .vl{font-size:.72rem;font-weight:700}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;unicode-bidi:embed;word-break:break-all}
+.keymask{letter-spacing:.08em}
+.phase-edit{border:1px solid var(--line);border-radius:12px;padding:.9rem;margin-top:.8rem;background:var(--bg2)}
+.phase-edit textarea{margin-top:.35rem}
+details.control-details{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin-top:.7rem;background:var(--bg2)}
+details.control-details summary{cursor:pointer;font-weight:700;min-height:2.25rem}
+.card h2{font-size:1.15rem;margin:0 0 .7rem;font-weight:700}
+.card h3{font-size:1rem;margin:1rem 0 .5rem}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.countdown{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--acc);border-radius:var(--radius);padding:1.1rem 1.15rem;margin-top:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.countdown .big{font-family:"Space Grotesk",sans-serif;font-size:2rem;font-weight:700;color:var(--acc);direction:ltr}
+.prayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+.prayer{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem}
+.prayer.next{border-color:var(--acc)}
+.prayer label{display:flex;align-items:center;gap:.55rem;cursor:pointer;min-height:2.25rem;padding:.2rem 0}
+.prayer input[type="checkbox"]{width:1.35rem;height:1.35rem;accent-color:var(--acc);flex:none}
+.prayer .pt{font-family:"Space Grotesk",sans-serif;font-weight:600;direction:ltr;unicode-bidi:embed}
+.prayer.done{opacity:.65}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:flex;gap:.8rem;padding:.55rem 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.timeline li:last-child{border-bottom:0}
+.timeline .tm{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--acc);white-space:nowrap;direction:ltr;unicode-bidi:embed;font-size:.92rem}
+.tag{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.05rem .6rem;font-size:.75rem;color:var(--muted);white-space:nowrap}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 140px}
+.row>.fixed{flex:0 0 auto}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.25rem;gap:.25rem;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:.35rem .9rem;font-weight:600;min-height:2.25rem}
+.seg button.on{background:var(--acc);color:var(--accTxt)}
+.task{display:flex;align-items:center;gap:.6rem;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.45rem .7rem;margin-top:.5rem}
+.task label{display:flex;align-items:center;gap:.6rem;cursor:pointer;flex:1;min-height:2.25rem}
+.task input[type="checkbox"]{width:1.3rem;height:1.3rem;accent-color:var(--acc);flex:none}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.iconbtn{background:transparent;border:0;color:var(--muted);font-size:1.05rem;min-width:2.25rem;border-radius:8px}
+.iconbtn:hover{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:.5rem .4rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+.num{font-family:"Space Grotesk",sans-serif;direction:ltr;unicode-bidi:embed}
+.pos{color:var(--good);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.bar{height:.7rem;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--acc);border-radius:999px}
+.catbar{display:flex;align-items:center;gap:.6rem;margin-top:.45rem}
+.catbar .nm{flex:0 0 6.5rem}
+.catbar .bar{flex:1}
+.weekchart{display:flex;gap:.5rem;align-items:end;height:120px;margin-top:.6rem}
+.weekchart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:.35rem;height:100%;justify-content:end}
+.weekchart .fill{width:100%;max-width:44px;background:var(--acc);border-radius:8px 8px 0 0;min-height:4px}
+.weekchart .lb{font-size:.78rem;color:var(--muted)}
+.phase{border-inline-start:4px solid var(--acc)}
+.phase ul{margin:.4rem 0 0;padding-inline-start:1.2rem}
+.checkitem{display:flex;gap:.55rem;align-items:flex-start;padding:.3rem 0}
+.checkitem label{display:flex;gap:.55rem;cursor:pointer;min-height:2.25rem;align-items:center}
+.checkitem input[type="checkbox"]{width:1.25rem;height:1.25rem;accent-color:var(--acc);flex:none;margin-top:.2rem}
+.note{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem;margin-top:.6rem}
+.note .nt{font-weight:700}
+.idea{background:var(--chip);border:1px dashed var(--acc);border-radius:12px;padding:.8rem .9rem;margin-top:.6rem}
+nav.tabs{position:fixed;bottom:0;inset-inline:0;z-index:50;background:color-mix(in srgb,var(--bg2) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+nav.tabs .in{max-width:1060px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:1 0 auto;background:transparent;border:0;color:var(--muted);padding:.65rem .8rem;font-weight:600;font-size:.92rem;min-height:3.4rem}
+nav.tabs button.on{color:var(--acc)}
+.view.on{display:flex}
+.steps{counter-reset:st;padding:0;list-style:none}
+.steps li{counter-increment:st;padding:.55rem 0 .55rem;border-bottom:1px dashed var(--line);display:flex;gap:.7rem}
+.steps li::before{content:counter(st);background:var(--acc);color:var(--accTxt);font-weight:700;border-radius:50%;width:1.7rem;height:1.7rem;flex:none;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:.05rem .4rem;font-size:.88em;direction:ltr;unicode-bidi:embed}
+.toast{position:fixed;bottom:5rem;inset-inline-start:50%;transform:translateX(50%);background:var(--acc);color:var(--accTxt);font-weight:700;border-radius:999px;padding:.55rem 1.2rem;z-index:80;display:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+[dir="ltr"] .toast{transform:translateX(-50%)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin-top:.6rem}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.7rem}
+.kpi .v{font-family:"Space Grotesk",sans-serif;font-size:1.35rem;font-weight:700;color:var(--acc)}
+.kpi .k{font-size:.82rem;color:var(--muted)}
+.auth-overlay{position:fixed;inset:0;z-index:100;background:var(--bg);overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:1.2rem 1rem 2rem}
+.auth-overlay.hidden{display:none}
+.auth-card{width:100%;max-width:440px;margin-top:2vh}
+.auth-card h1{font-size:1.6rem;margin:.2rem 0 .3rem}
+.auth-err{background:color-mix(in srgb,var(--bad) 14%,transparent);border:1px solid var(--bad);color:var(--txt);border-radius:10px;padding:.55rem .8rem;font-size:.9rem;margin-top:.7rem;display:none}
+.auth-err.show{display:block}
+.sync-badge{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.2rem .65rem;color:var(--muted);white-space:nowrap}
+.sync-badge.on{color:var(--good);border-color:var(--good)}
+.sync-badge.busy{color:var(--acc);border-color:var(--acc)}
+.user-chip{display:flex;align-items:center;gap:.45rem;max-width:220px}
+.user-chip .em{font-size:.85rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.divider{display:flex;align-items:center;gap:.7rem;color:var(--muted);font-size:.85rem;margin:1rem 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.linkbtn{background:none;border:0;color:var(--acc);text-decoration:underline;padding:.3rem;min-height:2.25rem;font-size:.9rem}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:1.6rem 0 .4rem}
+.upload-box{border:1.5px dashed var(--acc);border-radius:14px;padding:1.1rem;text-align:center;background:var(--bg2)}
+.upload-box input[type="file"]{display:none}
+.lib-book{display:flex;gap:.8rem;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem;margin-top:.6rem;flex-wrap:wrap}
+.lib-book .info{flex:1 1 180px;min-width:0}
+.lib-book .info .nt{font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-overlay{position:fixed;inset:0;z-index:120;background:var(--bg);display:none;flex-direction:column}
+.reader-overlay.open{display:flex}
+.reader-head{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);background:var(--bg2);flex-wrap:wrap}
+.reader-head .rt{font-weight:700;flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-body{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:1rem .6rem;background:#2b2b2b}
+.reader-body canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:4px}
+.reader-foot{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.6rem;border-top:1px solid var(--line);background:var(--bg2);flex-wrap:wrap}
+.reader-foot input{width:76px;text-align:center}
+.chat-box{display:flex;flex-direction:column;gap:.55rem;max-height:56vh;overflow-y:auto;padding:.15rem}
+.msg{max-width:88%;padding:.55rem .8rem;border-radius:14px;white-space:pre-wrap;word-break:break-word;font-size:.95rem;line-height:1.6}
+.msg.user{align-self:flex-end;background:var(--acc);color:var(--accTxt);border-start-end-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--bg2);border:1px solid var(--line);border-start-start-radius:4px}
+.msg.thinking{opacity:.65}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.2rem}
+
+.collapsible .collapse-body{display:none}
+.collapsible.open .collapse-body{display:block}
+.collapse-head{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.collapse-btn{background:transparent;border:1px solid var(--line);border-radius:50%;width:2.25rem;height:2.25rem;min-height:2.25rem;color:var(--acc);flex:none;font-size:1rem;line-height:1}
+.sched-row{display:flex;gap:.5rem;align-items:center;margin-top:.5rem}
+.sched-row .tm-in{flex:0 1 150px}
+.sched-row .tt-in{flex:1 1 auto}
+.shift-times{margin-top:1rem}
+.shift-times .st-row{display:flex;gap:.5rem;align-items:end;flex-wrap:wrap;margin-top:.55rem}
+.shift-times .st-row>*{flex:1 1 110px}
+.shift-times .st-row>.st-name{flex:0 1 90px;font-weight:700;padding-bottom:.55rem}
+@media(max-width:560px){.hero h1{font-size:1.55rem}.countdown .big{font-size:1.6rem}nav.tabs button{padding:.6rem .35rem;font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="auth-overlay" id="authOverlay">
+  <div class="card auth-card">
+    <div class="brand" style="font-size:1.5rem">Life <span>OS</span></div>
+    <h1 data-i="authTitle">تسجيل الدخول</h1>
+    <p class="muted small" data-i="authSub">سجّل بإيميلك عشان بياناتك تتزامن بين الموبايل واللابتوب، وكل حساب يشوف بياناته هو بس.</p>
+    <p class="small muted" id="authChecking" data-i="authChecking">جاري التحقق من تسجيل الدخول…</p>
+    <div id="authFormWrap" style="display:none">
+      <div class="seg" style="margin-top:.8rem" role="tablist">
+        <button type="button" id="tabLogin" class="on" data-i="authLogin">دخول</button>
+        <button type="button" id="tabSignup" data-i="authSignup">حساب جديد</button>
+      </div>
+      <form id="authForm" style="margin-top:.9rem">
+        <label class="small muted" for="authEmail" data-i="authEmail">الإيميل</label>
+        <input type="email" id="authEmail" autocomplete="email" required dir="ltr" style="text-align:left" placeholder="you@email.com" />
+        <label class="small muted" for="authPass" data-i="authPass" style="display:block;margin-top:.6rem">كلمة المرور</label>
+        <input type="password" id="authPass" autocomplete="current-password" required dir="ltr" style="text-align:left" placeholder="••••••••" />
+        <div class="auth-err" id="authError" role="alert"></div>
+        <button class="btn acc" type="submit" id="authSubmit" style="width:100%;justify-content:center;margin-top:.9rem" data-i="authLogin">دخول</button>
+      </form>
+      <div style="text-align:center"><button type="button" class="linkbtn" id="forgotBtn" data-i="authForgot">نسيت كلمة المرور؟</button></div>
+      <div class="divider"><span data-i="authOr">أو</span></div>
+      <button class="btn" type="button" id="googleBtn" style="width:100%;justify-content:center" data-i="authGoogle">المتابعة بحساب Google</button>
+      <div class="divider"><span data-i="authOr">أو</span></div>
+      <button class="btn ghost" type="button" id="offlineBtn" style="width:100%;justify-content:center" data-i="authOffline">المتابعة بدون حساب — وضع محلي على الجهاز ده بس</button>
+      <p class="small muted" data-i="authOfflineNote" style="margin-top:.6rem">الوضع المحلي بيحفظ على الجهاز ده بس ومش بيتزامن. أول ما تسجل دخول، بياناتك هتترفع وتتزامن.</p>
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">Life <span>OS</span></div>
+    <div class="top-actions">
+      <span class="sync-badge" id="syncBadge">…</span>
+      <span class="user-chip" id="userChip" style="display:none"><span class="em" id="userEmail"></span><button class="btn small" id="logoutBtn" type="button" data-i="authLogout">خروج</button></span>
+      <div class="swatches" id="themeSwatches" role="group" aria-label="Theme"></div>
+      <button class="btn small" id="langBtn" type="button">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== TODAY ===== -->
+  <section class="view on" id="view-today">
+    <div class="hero">
+      <div class="date-line" id="dateLine"></div>
+      <h1 data-i="heroTitle">يومك مرتب حوالين شيفتك</h1>
+      <p data-i="heroSub">الصلاة في وقتها، المواصلات أذكار ومراجعة خفيفة، المذاكرة في فجوات الشغل وبلوك التطوير، والجيم في أيامه.</p>
+    </div>
+
+    <div class="card">
+      <h2 data-i="daySettings">إعدادات اليوم</h2>
+      <div class="row">
+        <div>
+          <label class="small muted" data-i="shiftLbl" for="shiftSel">شيفت الشهر</label>
+          <select id="shiftSel">
+            <option value="morning" data-i="shiftMorning">صباحي 8 – 4</option>
+            <option value="evening" data-i="shiftEvening">تاني 4 – 12</option>
+            <option value="night" data-i="shiftNight">تالت 12 – 8</option>
+          </select>
+        </div>
+        <div>
+          <label class="small muted" data-i="dayTypeLbl" for="dayTypeSel">نوع اليوم</label>
+          <select id="dayTypeSel">
+            <option value="work" data-i="typeWork">يوم شغل</option>
+            <option value="off" data-i="typeOff">إجازة</option>
+            <option value="travel" data-i="typeTravel">سفر للبلد</option>
+          </select>
+        </div>
+        <div>
+          <label class="small muted" data-i="dateLbl" for="dateInput">التاريخ</label>
+          <input type="date" id="dateInput" />
+        </div>
+      </div>
+      <div class="checkitem">
+        <label><input type="checkbox" id="longDayChk" /> <span data-i="longDay">يوم طويل 12 ساعة (شغل جمعة/سبت)</span></label>
+      </div>
+      <p class="small muted" data-i="longDayHint">لما تعلّم جمعة أو سبت كيوم شغل بيتحول تلقائي ليوم 12 ساعة: من غير جيم ولا بلوك تطوير، عشا وراحة ونوم بدري.</p>
+      <h3 data-i="gymDaysTitle">أيام الجيم (4 في الأسبوع)</h3>
+      <div class="seg" id="gymDaysSeg"></div>
+      <details class="control-details shift-times">
+        <summary data-i="shiftTimesTitle">مواعيد الشيفتات — عدّلها براحتك</summary>
+        <p class="small muted" data-i="shiftTimesHint">غيّر بداية ونهاية كل شيفت واحفظ، وجدول اليوم هيتظبط على المواعيد الجديدة على طول.</p>
+        <div class="st-row"><span class="st-name" data-i="morningLbl">الصباحي</span><div><label class="small muted" data-i="startLbl" for="stMorningStart">من</label><input type="time" id="stMorningStart" /></div><div><label class="small muted" data-i="endLbl" for="stMorningEnd">لحد</label><input type="time" id="stMorningEnd" /></div></div>
+        <div class="st-row"><span class="st-name" data-i="eveningLbl">التاني</span><div><label class="small muted" data-i="startLbl" for="stEveningStart">من</label><input type="time" id="stEveningStart" /></div><div><label class="small muted" data-i="endLbl" for="stEveningEnd">لحد</label><input type="time" id="stEveningEnd" /></div></div>
+        <div class="st-row"><span class="st-name" data-i="nightLbl">التالت</span><div><label class="small muted" data-i="startLbl" for="stNightStart">من</label><input type="time" id="stNightStart" /></div><div><label class="small muted" data-i="endLbl" for="stNightEnd">لحد</label><input type="time" id="stNightEnd" /></div></div>
+        <div class="row" style="margin-top:.8rem">
+          <button class="btn acc fixed" type="button" id="saveShiftTimesBtn" data-i="saveShiftTimes">حفظ مواعيد الشيفتات</button>
+          <button class="btn ghost fixed" type="button" id="resetShiftTimesBtn" data-i="resetShiftTimes">رجوع للمواعيد الأصلية</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="countdown">
+      <div>
+        <div class="small muted" data-i="nextPrayer">الصلاة الجاية</div>
+        <div id="nextPrayerName" style="font-weight:700;font-size:1.15rem">—</div>
+        <div class="small muted" id="prayerSrc"></div>
+      </div>
+      <div class="big" id="countdownTxt">--:--:--</div>
+    </div>
+
+    <div class="card">
+      <h2 data-i="prayersTitle">صلوات اليوم — بتوقيت مصر</h2>
+      <div class="prayers" id="prayersBox"></div>
+    </div>
+
+    <div class="idea" id="ideaBox"></div>
+
+    <div class="card">
+      <h2 data-i="timelineTitle">جدول اليوم</h2>
+      <ul class="timeline" id="timelineBox"></ul>
+      <div style="margin-top:.8rem"><button class="btn small" type="button" id="schedToggleBtn" data-i="editSchedule">تعديل جدول اليوم</button></div>
+      <div id="schedEditor" style="display:none">
+        <p class="small muted" data-i="scheduleHint">عدّل وقت واسم كل بلوك، أو احذف بلوك وضيف غيره، وبعدين احفظ. الجدول المعدّل بيخص اليوم المعروض ده بس، وباقي الأيام بتفضل على القالب التلقائي.</p>
+        <div id="schedRows"></div>
+        <div class="row" style="margin-top:.7rem">
+          <button class="btn fixed" type="button" id="schedAddBtn" data-i="addBlock">+ بلوك جديد</button>
+          <button class="btn acc fixed" type="button" id="schedSaveBtn" data-i="saveSchedule">حفظ الجدول</button>
+          <button class="btn ghost fixed" type="button" id="schedResetBtn" data-i="resetSchedule">رجوع للقالب التلقائي</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h2 data-i="tasksTitle">مهام اليوم</h2>
+        <form class="row" id="taskForm">
+          <input id="taskInput" data-i-ph="taskPh" placeholder="مهمة جديدة…" />
+          <button class="btn acc fixed" type="submit" data-i="add">إضافة</button>
+        </form>
+        <div id="tasksBox"></div>
+      </div>
+      <div class="card">
+        <h2 data-i="reviewTitle">مراجعة آخر اليوم</h2>
+        <div class="row">
+          <div><label class="small muted" data-i="moodLbl" for="moodSel">المزاج</label>
+            <select id="moodSel"><option value="">—</option><option>😞</option><option>😐</option><option>🙂</option><option>😄</option></select></div>
+          <div><label class="small muted" data-i="energyLbl" for="energySel">الطاقة (1-5)</label>
+            <select id="energySel"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          <div><label class="small muted" data-i="sleepLbl" for="sleepInput">نوم امبارح (ساعات)</label>
+            <input type="number" id="sleepInput" min="0" max="24" step="0.5" /></div>
+        </div>
+        <label class="small muted" data-i="winLbl" for="winInput">أهم إنجاز النهاردة</label>
+        <input id="winInput" data-i-ph="winPh" placeholder="إيه أحسن حاجة عملتها؟" />
+        <div style="margin-top:.7rem"><button class="btn acc" id="saveReviewBtn" type="button" data-i="save">حفظ</button></div>
+        <div class="kpis" id="todayKpis"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i="weekTitle">تحليل الأسبوع</h2>
+      <div class="weekchart" id="weekChart"></div>
+      <p class="small muted" data-i="weekHint">نسبة إنجاز المهام في آخر 7 أيام.</p>
+      <div class="kpis" id="weekKpis"></div>
+    </div>
+  </section>
+
+  <!-- ===== MONEY ===== -->
+  <section class="view" id="view-money">
+    <div class="card">
+      <h2 data-i="moneyTitle">المصاريف — بالجنيه</h2>
+      <div class="editing-banner" id="expEditBanner"><span data-i="editingLbl">بتعدّل عنصر موجود</span><button class="btn small" type="button" id="expCancelEdit" data-i="cancelEdit">إلغاء التعديل</button></div>
+      <form class="row" id="expForm">
+        <input id="expTitle" data-i-ph="expTitlePh" placeholder="صرفت على إيه؟" required />
+        <input id="expAmount" type="number" min="0" step="0.01" data-i-ph="amountPh" placeholder="المبلغ" required style="flex:0 1 130px" />
+        <select id="expCat" style="flex:0 1 150px"></select>
+        <input id="expDate" type="date" style="flex:0 1 160px" />
+        <button class="btn acc fixed" type="submit" data-i="add">إضافة</button>
+      </form>
+      <div class="row" style="margin-top:.8rem">
+        <div><label class="small muted" data-i="budgetLbl" for="budgetInput">الميزانية الشهرية (جنيه)</label>
+        <input type="number" id="budgetInput" min="0" step="50" /></div>
+      </div>
+      <div class="kpis" id="moneyKpis"></div>
+      <div id="budgetBar" style="margin-top:.7rem"></div>
+      <h3 data-i="byCatTitle">المصاريف حسب التصنيف (الشهر ده)</h3>
+      <div id="catBars"></div>
+      <div style="overflow-x:auto"><table id="expTable"><thead><tr>
+        <th data-i="thItem">البند</th><th data-i="thCat">التصنيف</th><th data-i="thDate">التاريخ</th><th data-i="thAmount">المبلغ</th><th></th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i="invTitle">الاستثمارات — مكسب وخسارة</h2>
+      <div class="editing-banner" id="invEditBanner"><span data-i="editingLbl">بتعدّل عنصر موجود</span><button class="btn small" type="button" id="invCancelEdit" data-i="cancelEdit">إلغاء التعديل</button></div>
+      <form class="row" id="invForm">
+        <input id="invName" data-i-ph="invNamePh" placeholder="اسم الاستثمار" required />
+        <select id="invType" style="flex:0 1 140px"></select>
+        <input id="invIn" type="number" min="0" step="0.01" data-i-ph="invInPh" placeholder="حطيت كام" required style="flex:0 1 130px" />
+        <input id="invNow" type="number" min="0" step="0.01" data-i-ph="invNowPh" placeholder="قيمته دلوقتي" required style="flex:0 1 130px" />
+        <button class="btn acc fixed" type="submit" data-i="add">إضافة</button>
+      </form>
+      <div class="kpis" id="invKpis"></div>
+      <div id="invBestWorst"></div>
+      <div style="overflow-x:auto"><table id="invTable"><thead><tr>
+        <th data-i="thItem">البند</th><th data-i="thType">النوع</th><th data-i="thIn">المستثمر</th><th data-i="thNow">الحالي</th><th data-i="thPL">المكسب/الخسارة</th><th></th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card" id="moneyAnalysisCard">
+      <h2 data-i="analysisTitle">تحليل الفلوس</h2>
+      <p class="small muted" data-i="analysisSub">صورة سريعة: بتروح فلوسك فين، ماشي إزاي مقارنة بالشهر اللي فات، واستثماراتك عاملة إيه.</p>
+      <div class="kpis" id="analysisKpis"></div>
+      <h3 data-i="trendTitle">مصاريف آخر 7 أيام</h3>
+      <div class="trend" id="trendChart"></div>
+      <h3 data-i="invAllocTitle">توزيع الاستثمارات حسب النوع</h3>
+      <div id="invAlloc"></div>
+      <h3 data-i="insightsTitle">ملاحظات ذكية</h3>
+      <div id="moneyInsights"></div>
+    </div>
+  </section>
+
+  <!-- ===== HEALTH ===== -->
+  <section class="view" id="view-health">
+    <div class="grid two">
+      <div class="card">
+        <h2 data-i="workoutTitle">تسجيل التمرين</h2>
+        <div class="editing-banner" id="woEditBanner"><span data-i="editingLbl">بتعدّل عنصر موجود</span><button class="btn small" type="button" id="woCancelEdit" data-i="cancelEdit">إلغاء التعديل</button></div>
+        <form id="woForm">
+          <div class="row">
+            <div><label class="small muted" data-i="muscleLbl" for="woMuscle">العضلة / نوع التمرين</label>
+            <input id="woMuscle" data-i-ph="musclePh" placeholder="صدر، ضهر، رجل…" required /></div>
+            <div><label class="small muted" data-i="woDateLbl" for="woDate">التاريخ</label>
+            <input id="woDate" type="date" /></div>
+          </div>
+          <label class="small muted" data-i="woNotesLbl" for="woNotes">التمارين والإحساس</label>
+          <textarea id="woNotes" rows="2" data-i-ph="woNotesPh" placeholder="لعبت إيه؟ وحسيت بإيه؟"></textarea>
+          <div style="margin-top:.6rem"><button class="btn acc" type="submit" data-i="save">حفظ</button></div>
+        </form>
+        <div id="woList"></div>
+      </div>
+      <div class="card">
+        <h2 data-i="foodTitle">تسجيل الأكل</h2>
+        <div class="editing-banner" id="mealEditBanner"><span data-i="editingLbl">بتعدّل عنصر موجود</span><button class="btn small" type="button" id="mealCancelEdit" data-i="cancelEdit">إلغاء التعديل</button></div>
+        <form id="mealForm">
+          <div class="row">
+            <div><label class="small muted" data-i="mealNameLbl" for="mealName">الوجبة</label>
+            <input id="mealName" data-i-ph="mealPh" placeholder="فطار: بيض وفول…" required /></div>
+            <div style="flex:0 1 140px"><label class="small muted" data-i="mealTypeLbl" for="mealType">النوع</label>
+            <select id="mealType"></select></div>
+          </div>
+          <div class="row">
+            <div><label class="small muted" data-i="mealDateLbl" for="mealDate">التاريخ</label>
+            <input id="mealDate" type="date" /></div>
+            <div><label class="small muted" data-i="weightLbl" for="weightInput">الوزن النهاردة (كجم)</label>
+            <input id="weightInput" type="number" min="0" step="0.1" /></div>
+          </div>
+          <div style="margin-top:.6rem"><button class="btn acc" type="submit" data-i="save">حفظ</button></div>
+        </form>
+        <div id="mealList"></div>
+        <div class="kpis" id="healthKpis"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOTES ===== -->
+  <section class="view" id="view-notes">
+    <div class="card">
+      <h2 data-i="notesTitle">النوتس والأفكار</h2>
+      <div class="editing-banner" id="noteEditBanner"><span data-i="editingLbl">بتعدّل عنصر موجود</span><button class="btn small" type="button" id="noteCancelEdit" data-i="cancelEdit">إلغاء التعديل</button></div>
+      <form id="noteForm">
+        <div class="row">
+          <input id="noteTitle" data-i-ph="noteTitlePh" placeholder="عنوان سريع" required />
+          <select id="noteKind" style="flex:0 1 140px"></select>
+        </div>
+        <textarea id="noteBody" rows="3" data-i-ph="noteBodyPh" placeholder="اكتب الفكرة أو النوتة…"></textarea>
+        <div style="margin-top:.6rem"><button class="btn acc" type="submit" data-i="save">حفظ</button></div>
+      </form>
+      <div id="notesList"></div>
+    </div>
+    <div class="card">
+      <h2 data-i="booksTitle">الكتب والقراءة</h2>
+      <div class="editing-banner" id="bookEditBanner"><span data-i="editingLbl">بتعدّل عنصر موجود</span><button class="btn small" type="button" id="bookCancelEdit" data-i="cancelEdit">إلغاء التعديل</button></div>
+      <form class="row" id="bookForm">
+        <input id="bookTitle" data-i-ph="bookPh" placeholder="اسم الكتاب" required />
+        <input id="bookPages" type="number" min="1" data-i-ph="pagesPh" placeholder="عدد الصفحات" style="flex:0 1 140px" />
+        <button class="btn acc fixed" type="submit" data-i="add">إضافة</button>
+      </form>
+      <div id="booksList"></div>
+    </div>
+  </section>
+
+  <!-- ===== ROADMAP ===== -->
+  <section class="view" id="view-roadmap">
+    <div class="card">
+      <h2 data-i="roadmapTitle">الخطة الطويلة — خطوة خطوة</h2>
+      <p class="muted" data-i="roadmapSub">مستحيل كله مرة واحدة. كل مرحلة تثبت الأول، وبعدين اللي بعدها.</p>
+      <p class="small muted" data-i="roadmapEditHint">تقدر تعدّل المراحل وبنودها من لوحة التحكم.</p>
+    </div>
+    <div id="phasesBox" style="display:flex;flex-direction:column;gap:1.25rem"></div>
+  </section>
+
+  <!-- ===== ASK GINO ===== -->
+  <section class="view" id="view-gino">
+    <div class="card">
+      <h2 data-i="ginoTitle">اسأل جينو</h2>
+      <p class="muted" data-i="ginoSub">اسألني عن يومك ومهامك ومصاريفك وخطتك — بجاوبك من بياناتك اللي في التطبيق.</p>
+      <div class="insight" id="ginoNoKey" style="display:none">
+        <span data-i="ginoNoKey">لسه مفيش مفتاح Gemini محفوظ. حط المفتاح الأول في لوحة التحكم، وبعدين ارجع اسألني هنا.</span>
+        <div style="margin-top:.6rem"><button class="btn acc small" type="button" id="ginoGoControl" data-i="ginoNoKeyBtn">افتح لوحة التحكم وحط المفتاح</button></div>
+      </div>
+      <div class="insight" id="ginoReady" style="display:none"></div>
+      <div id="ginoSuggWrap">
+        <h3 data-i="ginoSugg">جرّب تسأل:</h3>
+        <div class="chips" id="ginoChips"></div>
+      </div>
+    </div>
+    <div class="card" id="ginoChatCard">
+      <div class="chat-box" id="ginoChatBox"></div>
+      <div class="auth-err" id="ginoError" role="alert"></div>
+      <form id="ginoForm" style="margin-top:.8rem">
+        <textarea id="ginoInput" rows="2" data-i-ph="ginoPh" placeholder="اكتب سؤالك هنا…"></textarea>
+        <div class="row" style="margin-top:.6rem">
+          <button class="btn acc fixed" type="submit" id="ginoSendBtn" data-i="ginoSend">اسأل جينو</button>
+          <button class="btn ghost fixed" type="button" id="ginoClearBtn" data-i="ginoClear">مسح المحادثة</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== CONTROL PANEL ===== -->
+  <section class="view" id="view-control">
+    <div class="card">
+      <h2 data-i="controlTitle">لوحة التحكم</h2>
+      <p class="muted" data-i="controlSub">من هنا تعدّل الخطة والتصنيفات والإعدادات ومفاتيح API — وكل تعديل بيتحفظ وبيتزامن مع حسابك زي باقي بياناتك.</p>
+      <p class="small muted" data-i="tapToOpen">دوس على عنوان أي قسم عشان تفتحه للتعديل، ودوس عليه تاني عشان تقفله — كده مش هتفضل تنزل كتير.</p>
+      <div class="kpis" id="controlKpis"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i="apiTitle">مفاتيح API — خزنة مفاتيحك</h2>
+      <p class="small muted" data-i="apiSub">حط هنا أي API Key هتحتاجه بعدين (زي OpenAI أو غيره) عشان تلاقيه بسرعة لما تيجي تربط خدمة أو تعمل حاجة جديدة. المفاتيح بتتحفظ جوه بيانات حسابك المتزامنة بس، ومش بتتبعت لأي مكان تاني من الصفحة دي.</p>
+      <div class="insight"><strong data-i="apiFirebaseLbl">حالة الربط الحالي:</strong> <span id="apiFirebaseInfo">Firebase — life-os-942d7</span><br /><span class="small muted" data-i="apiFirebaseNote">مفتاح Firebase بتاع المزامنة موجود أصلًا في كود الموقع وشغال — اللي تحت دي مفاتيح إضافية انت تضيفها بنفسك.</span></div>
+      <div class="editing-banner" id="apiEditBanner"><span data-i="editingLbl">بتعدّل عنصر موجود</span><button class="btn small" type="button" id="apiCancelEdit" data-i="cancelEdit">إلغاء التعديل</button></div>
+      <form id="apiForm" style="margin-top:.8rem">
+        <div class="row">
+          <div><label class="small muted" data-i="apiNameLbl" for="apiName">اسم الخدمة</label><input id="apiName" data-i-ph="apiNamePh" placeholder="مثال: OpenAI" required /></div>
+          <div><label class="small muted" data-i="apiProviderLbl" for="apiProvider">النوع / المزود</label><input id="apiProvider" data-i-ph="apiProviderPh" placeholder="AI / Maps / Payments…" /></div>
+        </div>
+        <label class="small muted" data-i="apiKeyLbl" for="apiKeyVal">المفتاح (API Key)</label>
+        <input id="apiKeyVal" dir="ltr" style="text-align:left" data-i-ph="apiKeyPh" placeholder="الصق المفتاح هنا" required />
+        <label class="small muted" data-i="apiNoteLbl" for="apiNote">ملحوظة (اختياري)</label>
+        <input id="apiNote" data-i-ph="apiNotePh" placeholder="هتستخدمه في إيه؟" />
+        <div style="margin-top:.6rem"><button class="btn acc" type="submit" data-i="apiSaveBtn">حفظ المفتاح</button></div>
+      </form>
+      <div id="apiList"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i="planEditTitle">تعديل الخطة (المراحل)</h2>
+      <p class="small muted" data-i="planEditSub">عدّل عنوان كل مرحلة وبنودها — بند في كل سطر. تقدر تضيف مرحلة جديدة أو تحذف مرحلة، وترجع للخطة الأصلية في أي وقت.</p>
+      <div id="planEditor"></div>
+      <div class="row" style="margin-top:.8rem">
+        <button class="btn acc fixed" type="button" id="addPhaseBtn" data-i="addPhase">+ مرحلة جديدة</button>
+        <button class="btn fixed" type="button" id="savePlanBtn" data-i="savePlan">حفظ الخطة</button>
+        <button class="btn ghost fixed" type="button" id="resetPlanBtn" data-i="resetPlan">رجوع للخطة الأصلية</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i="catsEditTitle">تعديل التصنيفات والقوائم</h2>
+      <p class="small muted" data-i="catsEditSub">عنصر في كل سطر. دي القوائم اللي بتظهر في الفلوس والأكل والنوتس.</p>
+      <div class="grid two">
+        <div><label class="small muted" data-i="catsExpAr" for="catsExpAr">تصنيفات المصاريف — عربي</label><textarea id="catsExpAr" rows="5"></textarea></div>
+        <div><label class="small muted" data-i="catsExpEn" for="catsExpEn">تصنيفات المصاريف — English</label><textarea id="catsExpEn" rows="5" dir="ltr" style="text-align:left"></textarea></div>
+        <div><label class="small muted" data-i="catsInvAr" for="catsInvAr">أنواع الاستثمار — عربي</label><textarea id="catsInvAr" rows="4"></textarea></div>
+        <div><label class="small muted" data-i="catsInvEn" for="catsInvEn">أنواع الاستثمار — English</label><textarea id="catsInvEn" rows="4" dir="ltr" style="text-align:left"></textarea></div>
+        <div><label class="small muted" data-i="catsMealAr" for="catsMealAr">أنواع الوجبات — عربي</label><textarea id="catsMealAr" rows="4"></textarea></div>
+        <div><label class="small muted" data-i="catsMealEn" for="catsMealEn">أنواع الوجبات — English</label><textarea id="catsMealEn" rows="4" dir="ltr" style="text-align:left"></textarea></div>
+        <div><label class="small muted" data-i="catsNoteAr" for="catsNoteAr">أنواع النوتس — عربي</label><textarea id="catsNoteAr" rows="4"></textarea></div>
+        <div><label class="small muted" data-i="catsNoteEn" for="catsNoteEn">أنواع النوتس — English</label><textarea id="catsNoteEn" rows="4" dir="ltr" style="text-align:left"></textarea></div>
+      </div>
+      <div style="margin-top:.8rem"><button class="btn acc" type="button" id="saveCatsBtn" data-i="saveCats">حفظ التصنيفات</button> <button class="btn ghost" type="button" id="resetCatsBtn" data-i="resetCats">رجوع للافتراضي</button></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i="dataTitle">بياناتي — نسخة احتياطية</h2>
+      <p class="small muted" data-i="dataSub">تصدير واستيراد JSON كنسخة احتياطية إضافية بجانب المزامنة.</p>
+      <div class="row">
+        <button class="btn fixed" type="button" id="exportBtn2" data-i="exportData">تصدير بياناتي (JSON)</button>
+        <label class="btn fixed" for="importFile2" data-i="importData" style="cursor:pointer">استيراد بيانات</label>
+        <input type="file" id="importFile2" accept="application/json,.json" style="display:none" />
+      </div>
+      <details class="control-details">
+        <summary data-i="dangerTitle">منطقة الخطر</summary>
+        <p class="small muted" data-i="dangerSub">مسح كل البيانات المحلية والمتزامنة وبدء صفحة جديدة. اعمل تصدير الأول لو محتاج نسخة.</p>
+        <button class="btn danger" type="button" id="wipeBtn" data-i="wipeBtn">مسح كل بياناتي</button>
+        <span id="wipeConfirmWrap" style="display:none"><button class="btn acc" type="button" id="wipeConfirmBtn" data-i="wipeConfirm">متأكد — امسح الكل</button></span>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabs"><div class="in" id="tabsIn"></div></nav>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+/* ============ i18n ============ */
+var I = {
+ar:{heroTitle:"يومك مرتب حوالين شيفتك",heroSub:"الصلاة في وقتها، المواصلات أذكار ومراجعة خفيفة، المذاكرة في فجوات الشغل وبلوك التطوير، والجيم في أيامه.",daySettings:"إعدادات اليوم",shiftLbl:"شيفت الشهر",shiftMorning:"صباحي 8 – 4",shiftEvening:"تاني 4 – 12",shiftNight:"تالت 12 – 8",dayTypeLbl:"نوع اليوم",typeWork:"يوم شغل",typeOff:"إجازة",typeTravel:"سفر للبلد",dateLbl:"التاريخ",longDay:"يوم طويل 12 ساعة (شغل جمعة/سبت)",longDayHint:"لما تعلّم جمعة أو سبت كيوم شغل بيتحول تلقائي ليوم 12 ساعة: من غير جيم ولا بلوك تطوير، عشا وراحة ونوم بدري.",gymDaysTitle:"أيام الجيم (4 في الأسبوع)",nextPrayer:"الصلاة الجاية",prayersTitle:"صلوات اليوم — بتوقيت مصر",timelineTitle:"جدول اليوم",tasksTitle:"مهام اليوم",taskPh:"مهمة جديدة…",add:"إضافة",save:"حفظ",reviewTitle:"مراجعة آخر اليوم",moodLbl:"المزاج",energyLbl:"الطاقة (1-5)",sleepLbl:"نوم امبارح (ساعات)",winLbl:"أهم إنجاز النهاردة",winPh:"إيه أحسن حاجة عملتها؟",weekTitle:"تحليل الأسبوع",weekHint:"نسبة إنجاز المهام في آخر 7 أيام.",moneyTitle:"المصاريف — بالجنيه",expTitlePh:"صرفت على إيه؟",amountPh:"المبلغ",budgetLbl:"الميزانية الشهرية (جنيه)",byCatTitle:"المصاريف حسب التصنيف (الشهر ده)",thItem:"البند",thCat:"التصنيف",thDate:"التاريخ",thAmount:"المبلغ",thType:"النوع",thIn:"المستثمر",thNow:"الحالي",thPL:"المكسب/الخسارة",invTitle:"الاستثمارات — مكسب وخسارة",invNamePh:"اسم الاستثمار",invInPh:"حطيت كام",invNowPh:"قيمته دلوقتي",workoutTitle:"تسجيل التمرين",muscleLbl:"العضلة / نوع التمرين",musclePh:"صدر، ضهر، رجل…",woDateLbl:"التاريخ",woNotesLbl:"التمارين والإحساس",woNotesPh:"لعبت إيه؟ وحسيت بإيه؟",foodTitle:"تسجيل الأكل",mealNameLbl:"الوجبة",mealPh:"فطار: بيض وفول…",mealTypeLbl:"النوع",mealDateLbl:"التاريخ",weightLbl:"الوزن النهاردة (كجم)",notesTitle:"النوتس والأفكار",noteTitlePh:"عنوان سريع",noteBodyPh:"اكتب الفكرة أو النوتة…",booksTitle:"الكتب والقراءة",bookPh:"اسم الكتاب",pagesPh:"عدد الصفحات",roadmapTitle:"الخطة الطويلة — خطوة خطوة",roadmapSub:"مستحيل كله مرة واحدة. كل مرحلة تثبت الأول، وبعدين اللي بعدها.",hostTitle:"النسخة دي جاهزة للاستضافة المجانية",hostIntro:"الصفحة دي ملف HTML واحد مستقل: كل حاجة فيها (التصميم والكود) في ملف واحد. لما تسجل دخول، بياناتك بتتزامن تلقائي بين الموبايل واللابتوب عن طريق حسابك، وكمان بتتحفظ نسخة على جهازك للاستخدام من غير نت.",dlHtml:"تنزيل ملف الموقع (index.html)",exportData:"تصدير بياناتي (JSON)",importData:"استيراد بيانات",hostDataNote:"المزامنة: سجّل دخول بنفس الإيميل على الموبايل واللابتوب وهتلاقي نفس البيانات على الاتنين على طول. التصدير والاستيراد بـ JSON موجودين كنسخة احتياطية إضافية.",n1:"حمّل ملف index.html من الزرار اللي فوق.",n2:"افتح app.netlify.com/drop من المتصفح.",n3:"اسحب الملف وسيبه في الصفحة.",n4:"هيطلعلك لينك جاهز فورًا — افتحه من الموبايل واللابتوب.",v1:"اعمل حساب مجاني على vercel.com.",v2:"ارفع الملف في مشروع جديد (أو اسحبه في صفحة New Project).",v3:"اضغط Deploy وهيطلعلك لينك دائم.",g1:"اعمل Repository جديد وحط فيه الملف باسم index.html.",g2:"من Settings ثم Pages فعّل النشر من فرع main.",g3:"هيطلعلك لينك بصيغة username.github.io/repo.",installTitle:"تثبيته كتطبيق على الموبايل",installTxt:"بعد ما تفتح اللينك على الموبايل: من متصفح كروم اختار «إضافة إلى الشاشة الرئيسية»، وهيظهر كأيقونة تطبيق ويفتح بملء الشاشة.",libraryTitle:"مكتبتي — كتب و PDF",librarySub:"ارفع كتاب PDF من جهازك واقرأه هنا صفحة صفحة. الملف بيتحفظ على جهازك، ومكان ما وقفت بيتحفظ وبيتزامن مع حسابك.",uploadTitle:"ارفع كتاب أو ملف PDF",uploadHint:"اسحب الملف هنا أو دوس اختيار ملف — PDF بس",uploadBtn:"اختيار ملف PDF",readBtn:"اقرأ",continueLbl:"كمّل من صفحة",pagesLbl:"صفحة",readerClose:"✕ إغلاق",readerPrev:"‹ السابق",readerNext:"التالي ›",readerPage:"صفحة",uploading:"جاري رفع الكتاب…",uploadDone:"اتضاف الكتاب لمكتبتك ✓",uploadErr:"الملف ده مش PDF صالح، جرّب ملف تاني.",noLibrary:"لسه مفيش كتب مرفوعة — ارفع أول كتاب PDF من فوق.",fileMissing:"الملف مش موجود على الجهاز ده — ارفعه هنا مرة واحدة وهيفتح.",tabToday:"اليوم",tabMoney:"الفلوس",tabHealth:"الصحة",tabNotes:"نوتس وكتب",tabRoad:"الخطة",tabHost:"الاستضافة",saved:"اتحفظ ✓",ideaTitle:"اقتراح النهاردة",prayerFallback:"مواقيت تقريبية (الاتصال وقع) — هتتحدث لوحدها",prayerLive:"مواقيت حقيقية من Aladhan — الهيئة المصرية",spentMonth:"مصاريف الشهر",ofBudget:"من الميزانية",leftBudget:"الباقي من الميزانية",overBudget:"عدّيت الميزانية بـ",totalInv:"إجمالي المستثمر",totalNow:"القيمة الحالية",totalPL:"صافي المكسب/الخسارة",bestInv:"الأكتر مكسب",worstInv:"الأكتر خسارة",gymWeek:"أيام جيم الأسبوع ده",mealsToday:"وجبات النهاردة",prayersDone:"صلوات النهاردة",tasksDone:"مهام خلصت النهاردة",streak:"أيام صلاة كاملة (آخر 7)",pagesRead:"صفحة اتقرت",of:"من",noData:"لسه مفيش بيانات — ابدأ سجّل من النهاردة.",readLbl:"قريت لحد صفحة",authTitle:"تسجيل الدخول",authSub:"سجّل بإيميلك عشان بياناتك تتزامن بين الموبايل واللابتوب، وكل حساب يشوف بياناته هو بس.",authChecking:"جاري التحقق من تسجيل الدخول…",authLogin:"دخول",authSignup:"حساب جديد",authEmail:"الإيميل",authPass:"كلمة المرور",authGoogle:"المتابعة بحساب Google",authForgot:"نسيت كلمة المرور؟",authOr:"أو",authOffline:"المتابعة بدون حساب — وضع محلي على الجهاز ده بس",authOfflineNote:"الوضع المحلي بيحفظ على الجهاز ده بس ومش بيتزامن. أول ما تسجل دخول، بياناتك هتترفع وتتزامن.",authLogout:"خروج",authCreate:"إنشاء الحساب",syncOn:"● متزامن",syncBusy:"● جاري المزامنة…",syncOff:"○ وضع محلي",syncLogin:"سجل دخول للمزامنة",authResetSent:"اتبعتلك إيميل إعادة تعيين كلمة المرور، شيّك على إيميلك.",authNeedEmail:"اكتب إيميلك الأول وبعدين دوس نسيت كلمة المرور.",fbTitle:"إعداد Firebase للمزامنة (مرة واحدة)",fb1:"من Firebase Console افتح مشروع life-os-942d7، ومن Authentication ثم Settings ثم Authorized domains ضيف دومين الموقع اللي شغال عليه (زي therwt68-bot.github.io).",fb2:"من Firestore Database ثم Rules حط القاعدة دي: كل مستخدم يقرأ ويكتب مستنده هو بس.",fb3:"القاعدة: match /users/{userId} { allow read, write: if request.auth != null && request.auth.uid == userId; }",fb4:"بعدها سجل دخول بنفس الإيميل على الموبايل واللابتوب والمزامنة هتشتغل على طول.",editBtn:"تعديل",deleteBtn:"حذف",cancelEdit:"إلغاء التعديل",editingLbl:"بتعدّل عنصر موجود — عدّل فوق ودوس حفظ",updateBtn:"حفظ التعديل",confirmDelete:"دوس حذف مرة كمان للتأكيد",analysisTitle:"تحليل الفلوس",analysisSub:"صورة سريعة: بتروح فلوسك فين، ماشي إزاي مقارنة بالشهر اللي فات، واستثماراتك عاملة إيه.",trendTitle:"مصاريف آخر 7 أيام",invAllocTitle:"توزيع الاستثمارات حسب النوع",insightsTitle:"ملاحظات ذكية",dailyAvg:"متوسط الصرف اليومي",projected:"متوقع آخر الشهر",lastMonth:"الشهر اللي فات",vsLast:"الفرق عن الشهر اللي فات",topCat:"أكبر تصنيف",biggestExp:"أكبر مصروف واحد",expCount:"عدد المصاريف",roiLbl:"عائد الاستثمار",controlTitle:"لوحة التحكم",controlSub:"من هنا تعدّل الخطة والتصنيفات والإعدادات ومفاتيح API — وكل تعديل بيتحفظ وبيتزامن مع حسابك زي باقي بياناتك.",tabControl:"التحكم",tabGino:"اسأل جينو",ginoTitle:"اسأل جينو",ginoSub:"اسألني عن يومك ومهامك ومصاريفك وخطتك — بجاوبك من بياناتك اللي في التطبيق.",ginoNoKey:"لسه مفيش مفتاح Gemini محفوظ. حط المفتاح الأول في لوحة التحكم (تبويب «التحكم» ← خزنة مفاتيح API) وبعدين ارجع هنا واسألني — أي اسم للمفتاح في الخزنة بيشتغل.",ginoNoKeyBtn:"افتح لوحة التحكم وحط المفتاح",ginoReady:"مفتاح Gemini جاهز",ginoPh:"اكتب سؤالك هنا… مثال: لخّص يومي",ginoSend:"اسأل جينو",ginoThinking:"جينو بيفكر…",ginoClear:"مسح المحادثة",ginoSugg:"جرّب تسأل:",ginoEmpty:"لسه مفيش محادثة — اسألني أي حاجة عن يومك أو مهامك أو فلوسك أو خطتك.",ginoErrKey:"المفتاح مش شغال — راجع مفتاح Gemini في لوحة التحكم واتأكد إنه صح وشغال.",ginoErrQuota:"وصلت لحد الاستخدام المجاني بتاع Gemini دلوقتي — جرّب كمان شوية.",ginoErrNet:"حصلت مشكلة في الاتصال أو في خدمة Gemini — جرّب تاني.",sugg1:"لخّص يومي النهاردة",sugg2:"إيه مهامي اللي لسه مخلصتش؟",sugg3:"صرفت كام الشهر ده وعلى إيه؟",sugg4:"إيه خطتي ووقفت فين فيها؟",sugg5:"اعملّي تحليل سريع لفلوسي واستثماراتي",sugg6:"أخبار الجيم والأكل النهاردة؟",apiTitle:"مفاتيح API — خزنة مفاتيحك",apiSub:"حط هنا أي API Key هتحتاجه بعدين (زي OpenAI أو غيره) عشان تلاقيه بسرعة لما تيجي تربط خدمة أو تعمل حاجة جديدة. المفاتيح بتتحفظ جوه بيانات حسابك المتزامنة بس، ومش بتتبعت لأي مكان تاني من الصفحة دي.",apiFirebaseLbl:"حالة الربط الحالي:",apiFirebaseNote:"مفتاح Firebase بتاع المزامنة موجود أصلًا في كود الموقع وشغال — اللي تحت دي مفاتيح إضافية انت تضيفها بنفسك.",apiNameLbl:"اسم الخدمة",apiNamePh:"مثال: OpenAI",apiProviderLbl:"النوع / المزود",apiProviderPh:"AI / Maps / Payments…",apiKeyLbl:"المفتاح (API Key)",apiKeyPh:"الصق المفتاح هنا",apiNoteLbl:"ملحوظة (اختياري)",apiNotePh:"هتستخدمه في إيه؟",apiSaveBtn:"حفظ المفتاح",apiShow:"إظهار",apiHide:"إخفاء",apiCopy:"نسخ",apiCopied:"اتنسخ ✓",apiNone:"لسه مفيش مفاتيح مضافة — ضيف أول مفتاح من النموذج اللي فوق.",planEditTitle:"تعديل الخطة (المراحل)",planEditSub:"عدّل عنوان كل مرحلة وبنودها — بند في كل سطر. تقدر تضيف مرحلة جديدة أو تحذف مرحلة، وترجع للخطة الأصلية في أي وقت.",addPhase:"+ مرحلة جديدة",savePlan:"حفظ الخطة",resetPlan:"رجوع للخطة الأصلية",catsEditTitle:"تعديل التصنيفات والقوائم",catsEditSub:"عنصر في كل سطر. دي القوائم اللي بتظهر في الفلوس والأكل والنوتس.",catsExpAr:"تصنيفات المصاريف — عربي",catsExpEn:"تصنيفات المصاريف — English",catsInvAr:"أنواع الاستثمار — عربي",catsInvEn:"أنواع الاستثمار — English",catsMealAr:"أنواع الوجبات — عربي",catsMealEn:"أنواع الوجبات — English",catsNoteAr:"أنواع النوتس — عربي",catsNoteEn:"أنواع النوتس — English",saveCats:"حفظ التصنيفات",resetCats:"رجوع للافتراضي",dataTitle:"بياناتي — نسخة احتياطية",dataSub:"تصدير واستيراد JSON كنسخة احتياطية إضافية بجانب المزامنة.",dangerTitle:"منطقة الخطر",dangerSub:"مسح كل البيانات المحلية والمتزامنة وبدء صفحة جديدة. اعمل تصدير الأول لو محتاج نسخة.",wipeBtn:"مسح كل بياناتي",wipeConfirm:"متأكد — امسح الكل",roadmapEditHint:"تقدر تعدّل المراحل وبنودها من لوحة التحكم.",phaseTitleAr:"عنوان المرحلة — عربي",phaseTitleEn:"عنوان المرحلة — English",phaseItemsAr:"بنود المرحلة — عربي (بند في كل سطر)",phaseItemsEn:"بنود المرحلة — English (بند في كل سطر)",deletePhase:"حذف المرحلة",renameBtn:"تعديل الاسم",workoutsCount:"تمرينة مسجلة",renamePh:"الاسم الجديد",editSchedule:"تعديل جدول اليوم",scheduleHint:"عدّل وقت واسم كل بلوك، أو احذف بلوك وضيف غيره، وبعدين احفظ. الجدول المعدّل بيخص اليوم المعروض ده بس، وباقي الأيام بتفضل على القالب التلقائي.",addBlock:"+ بلوك جديد",saveSchedule:"حفظ الجدول",resetSchedule:"رجوع للقالب التلقائي",shiftTimesTitle:"مواعيد الشيفتات — عدّلها براحتك",shiftTimesHint:"غيّر بداية ونهاية كل شيفت واحفظ، وجدول اليوم هيتظبط على المواعيد الجديدة على طول.",startLbl:"من",endLbl:"لحد",saveShiftTimes:"حفظ مواعيد الشيفتات",resetShiftTimes:"رجوع للمواعيد الأصلية",morningLbl:"الصباحي",eveningLbl:"التاني",nightLbl:"التالت",tapToOpen:"دوس على عنوان أي قسم عشان تفتحه للتعديل، ودوس عليه تاني عشان تقفله — كده مش هتفضل تنزل كتير.",blockTimePh:"الوقت",blockTitlePh:"اسم البلوك"},
+en:{heroTitle:"Your day, built around your shift",heroSub:"Prayers on time, commute = adhkar + light review, study in work gaps and the evening development block, gym on its days.",daySettings:"Day settings",shiftLbl:"This month's shift",shiftMorning:"Morning 8 – 4",shiftEvening:"Evening 4 – 12",shiftNight:"Night 12 – 8",dayTypeLbl:"Day type",typeWork:"Work day",typeOff:"Day off",typeTravel:"Travel home",dateLbl:"Date",longDay:"Long day — 12 hours (Fri/Sat work)",longDayHint:"Marking a Friday or Saturday as a work day auto-switches to the 12-hour template: no gym, no development block, dinner, rest and early sleep.",gymDaysTitle:"Gym days (4 per week)",nextPrayer:"Next prayer",prayersTitle:"Today's prayers — Egypt time",timelineTitle:"Today's schedule",tasksTitle:"Today's tasks",taskPh:"New task…",add:"Add",save:"Save",reviewTitle:"End-of-day review",moodLbl:"Mood",energyLbl:"Energy (1-5)",sleepLbl:"Last night's sleep (hours)",winLbl:"Today's biggest win",winPh:"Best thing you did today?",weekTitle:"Week analysis",weekHint:"Task completion rate over the last 7 days.",moneyTitle:"Expenses — in EGP",expTitlePh:"What did you spend on?",amountPh:"Amount",budgetLbl:"Monthly budget (EGP)",byCatTitle:"Spending by category (this month)",thItem:"Item",thCat:"Category",thDate:"Date",thAmount:"Amount",thType:"Type",thIn:"Invested",thNow:"Current",thPL:"Profit / Loss",invTitle:"Investments — gains & losses",invNamePh:"Investment name",invInPh:"Amount in",invNowPh:"Value now",workoutTitle:"Log workout",muscleLbl:"Muscle / workout type",musclePh:"Chest, back, legs…",woDateLbl:"Date",woNotesLbl:"Exercises & how it felt",woNotesPh:"What did you train? How did it feel?",foodTitle:"Log food",mealNameLbl:"Meal",mealPh:"Breakfast: eggs & foul…",mealTypeLbl:"Type",mealDateLbl:"Date",weightLbl:"Today's weight (kg)",notesTitle:"Notes & ideas",noteTitlePh:"Quick title",noteBodyPh:"Write the idea or note…",booksTitle:"Books & reading",bookPh:"Book title",pagesPh:"Total pages",roadmapTitle:"The long roadmap — step by step",roadmapSub:"You can't do it all at once. Lock in each phase first, then move on.",hostTitle:"This copy is ready for free hosting",hostIntro:"This page is one standalone HTML file: design and code in a single file. When you sign in, your data syncs automatically between phone and laptop through your account, and a copy is also kept on your device for offline use.",dlHtml:"Download the site file (index.html)",exportData:"Export my data (JSON)",importData:"Import data",hostDataNote:"Sync: sign in with the same email on phone and laptop and you will see the same data on both, instantly. JSON export/import remain as an extra backup.",n1:"Download index.html from the button above.",n2:"Open app.netlify.com/drop in your browser.",n3:"Drag the file onto the page and drop it.",n4:"You get a live link instantly — open it on phone and laptop.",v1:"Create a free account on vercel.com.",v2:"Upload the file in a new project (or drop it on the New Project page).",v3:"Click Deploy and you get a permanent link.",g1:"Create a new repository and put the file in it as index.html.",g2:"In Settings → Pages, enable publishing from the main branch.",g3:"You get a link like username.github.io/repo.",installTitle:"Install it as an app on your phone",installTxt:"After opening the link on your phone: in Chrome choose “Add to Home screen” — it appears as an app icon and opens full-screen.",libraryTitle:"My library — Books & PDF",librarySub:"Upload a PDF book from your device and read it here page by page. The file stays on your device, and where you stopped is saved and synced with your account.",uploadTitle:"Upload a book or PDF file",uploadHint:"Drag the file here or tap Choose file — PDF only",uploadBtn:"Choose PDF file",readBtn:"Read",continueLbl:"Continue from page",pagesLbl:"pages",readerClose:"✕ Close",readerPrev:"‹ Prev",readerNext:"Next ›",readerPage:"Page",uploading:"Uploading book…",uploadDone:"Book added to your library ✓",uploadErr:"This file is not a valid PDF, try another file.",noLibrary:"No uploaded books yet — upload your first PDF above.",fileMissing:"File not on this device — upload it here once and it will open.",tabToday:"Today",tabMoney:"Money",tabHealth:"Health",tabNotes:"Notes & Books",tabRoad:"Roadmap",tabHost:"Hosting",saved:"Saved ✓",ideaTitle:"Today's suggestion",prayerFallback:"Approximate times (connection failed) — will refresh automatically",prayerLive:"Real times from Aladhan — Egyptian authority",spentMonth:"Spent this month",ofBudget:"of budget",leftBudget:"Left of budget",overBudget:"Over budget by",totalInv:"Total invested",totalNow:"Current value",totalPL:"Net profit / loss",bestInv:"Biggest winner",worstInv:"Biggest loser",gymWeek:"Gym days this week",mealsToday:"Meals today",prayersDone:"Prayers today",tasksDone:"Tasks done today",streak:"Full-prayer days (last 7)",pagesRead:"pages read",of:"of",noData:"No data yet — start logging today.",readLbl:"Read up to page",authTitle:"Sign in",authSub:"Sign in with your email so your data syncs between phone and laptop — each account sees only its own data.",authChecking:"Checking your sign-in…",authLogin:"Sign in",authSignup:"New account",authEmail:"Email",authPass:"Password",authGoogle:"Continue with Google",authForgot:"Forgot your password?",authOr:"or",authOffline:"Continue without an account — local mode on this device only",authOfflineNote:"Local mode saves on this device only and does not sync. Once you sign in, your data uploads and syncs.",authLogout:"Sign out",authCreate:"Create account",syncOn:"● Synced",syncBusy:"● Syncing…",syncOff:"○ Local mode",syncLogin:"Sign in to sync",authResetSent:"A password reset email was sent — check your inbox.",authNeedEmail:"Type your email first, then tap Forgot password.",fbTitle:"Firebase sync setup (one time)",fb1:"In the Firebase Console open project life-os-942d7, then Authentication → Settings → Authorized domains, and add this site's domain (e.g. therwt68-bot.github.io).",fb2:"In Firestore Database → Rules, set the rule so each user can read and write only their own document.",fb3:"Rule: match /users/{userId} { allow read, write: if request.auth != null && request.auth.uid == userId; }",fb4:"Then sign in with the same email on phone and laptop and sync just works.",editBtn:"Edit",deleteBtn:"Delete",cancelEdit:"Cancel edit",editingLbl:"Editing an existing item — change it above and press Save",updateBtn:"Save changes",confirmDelete:"Tap Delete again to confirm",analysisTitle:"Money analysis",analysisSub:"A quick picture: where your money goes, how you compare with last month, and how your investments are doing.",trendTitle:"Spending — last 7 days",invAllocTitle:"Investment allocation by type",insightsTitle:"Smart notes",dailyAvg:"Daily average spend",projected:"Projected month end",lastMonth:"Last month",vsLast:"Vs last month",topCat:"Top category",biggestExp:"Biggest single expense",expCount:"Expenses logged",roiLbl:"Investment return",controlTitle:"Control panel",controlSub:"Edit your plan, categories, settings and API keys here — every change is saved and synced with your account like the rest of your data.",tabControl:"Control",tabGino:"Ask Gino",ginoTitle:"Ask Gino",ginoSub:"Ask me about your day, tasks, expenses and plan — I answer from your data in this app.",ginoNoKey:"No Gemini key saved yet. Put the key first in the Control panel (Control tab → API key vault) then come back here and ask me — any name for the key in the vault works.",ginoNoKeyBtn:"Open the Control panel and add the key",ginoReady:"Gemini key ready",ginoPh:"Type your question here… e.g. Summarize my day",ginoSend:"Ask Gino",ginoThinking:"Gino is thinking…",ginoClear:"Clear chat",ginoSugg:"Try asking:",ginoEmpty:"No conversation yet — ask me anything about your day, tasks, money or plan.",ginoErrKey:"The key is not working — check your Gemini key in the Control panel and make sure it is correct and active.",ginoErrQuota:"You hit Gemini's free usage limit for now — try again in a bit.",ginoErrNet:"A connection or Gemini service problem happened — please try again.",sugg1:"Summarize my day today",sugg2:"What tasks do I still have open?",sugg3:"How much did I spend this month, and on what?",sugg4:"What is my plan and where am I in it?",sugg5:"Give me a quick analysis of my money and investments",sugg6:"How are today's gym and food?",apiTitle:"API keys — your key vault",apiSub:"Store any API key you will need later (e.g. OpenAI) so you can find it fast when you connect a service or build something new. Keys are saved only inside your synced account data and are not sent anywhere else from this page.",apiFirebaseLbl:"Current connection:",apiFirebaseNote:"The Firebase sync key is already built into the site code and working — the keys below are extra ones you add yourself.",apiNameLbl:"Service name",apiNamePh:"e.g. OpenAI",apiProviderLbl:"Type / provider",apiProviderPh:"AI / Maps / Payments…",apiKeyLbl:"The key (API Key)",apiKeyPh:"Paste the key here",apiNoteLbl:"Note (optional)",apiNotePh:"What will you use it for?",apiSaveBtn:"Save key",apiShow:"Show",apiHide:"Hide",apiCopy:"Copy",apiCopied:"Copied ✓",apiNone:"No keys added yet — add your first key from the form above.",planEditTitle:"Edit the plan (phases)",planEditSub:"Edit each phase title and its items — one item per line. You can add or delete a phase, and restore the original plan any time.",addPhase:"+ New phase",savePlan:"Save plan",resetPlan:"Restore original plan",catsEditTitle:"Edit categories & lists",catsEditSub:"One item per line. These are the lists used in Money, Food and Notes.",catsExpAr:"Expense categories — Arabic",catsExpEn:"Expense categories — English",catsInvAr:"Investment types — Arabic",catsInvEn:"Investment types — English",catsMealAr:"Meal types — Arabic",catsMealEn:"Meal types — English",catsNoteAr:"Note kinds — Arabic",catsNoteEn:"Note kinds — English",saveCats:"Save categories",resetCats:"Restore defaults",dataTitle:"My data — backup",dataSub:"JSON export/import as an extra backup alongside sync.",dangerTitle:"Danger zone",dangerSub:"Erase all local and synced data and start fresh. Export first if you need a copy.",wipeBtn:"Erase all my data",wipeConfirm:"Sure — erase everything",roadmapEditHint:"You can edit the phases and their items from the Control panel.",phaseTitleAr:"Phase title — Arabic",phaseTitleEn:"Phase title — English",phaseItemsAr:"Phase items — Arabic (one per line)",phaseItemsEn:"Phase items — English (one per line)",deletePhase:"Delete phase",renameBtn:"Rename",workoutsCount:"workouts logged",renamePh:"New name",editSchedule:"Edit today's schedule",scheduleHint:"Change the time and title of any block, delete a block or add a new one, then save. Your edited schedule applies to the displayed day only — other days keep the automatic template.",addBlock:"+ New block",saveSchedule:"Save schedule",resetSchedule:"Back to automatic template",shiftTimesTitle:"Shift times — adjust them freely",shiftTimesHint:"Change the start and end of each shift and save — the day schedule updates to the new times right away.",startLbl:"From",endLbl:"To",saveShiftTimes:"Save shift times",resetShiftTimes:"Restore original times",morningLbl:"Morning",eveningLbl:"Evening",nightLbl:"Night",tapToOpen:"Tap a section title to open it for editing, and tap again to close it — no more endless scrolling.",blockTimePh:"Time",blockTitlePh:"Block title"}
+};
+var CATS={ar:["أكل","مواصلات","اشتراكات","ترفيه","شخصي","سكن وبيت","تعليم","أخرى"],en:["Food","Transport","Subscriptions","Fun","Personal","Home","Learning","Other"]};
+var INVT={ar:["دهب","دولار","أسهم","كريبتو","أخرى"],en:["Gold","USD","Stocks","Crypto","Other"]};
+var MEALT={ar:["فطار","غدا","عشا","سناك"],en:["Breakfast","Lunch","Dinner","Snack"]};
+var NOTEK={ar:["فكرة","نوتة","مهم"],en:["Idea","Note","Important"]};
+var PRAYERS=[{k:"Fajr",ar:"الفجر",en:"Fajr"},{k:"Dhuhr",ar:"الظهر",en:"Dhuhr"},{k:"Asr",ar:"العصر",en:"Asr"},{k:"Maghrib",ar:"المغرب",en:"Maghrib"},{k:"Isha",ar:"العشاء",en:"Isha"}];
+var FALLBACK={Fajr:"05:00",Sunrise:"06:28",Dhuhr:"11:43",Asr:"14:52",Maghrib:"17:10",Isha:"18:32"};
+var IDEAS=[
+ {ar:"اقرأ 10 صفحات من كتابك الحالي قبل النوم.",en:"Read 10 pages of your current book before sleep."},
+ {ar:"راجع 10 كلمات إنجليزي قديمة قبل ما تحفظ جديد.",en:"Review 10 old English words before learning new ones."},
+ {ar:"حضّر غدا بكرة وشنطة الشغل من بالليل — هتوفر 20 دقيقة الصبح.",en:"Prep tomorrow's lunch and work bag tonight — saves 20 minutes in the morning."},
+ {ar:"في فجوة شغل: 25 دقيقة Pomodoro برمجة، وبس.",en:"In a work gap: one 25-minute Pomodoro of programming, that's it."},
+ {ar:"راجع مصاريف الأسبوع وشوف أكتر تصنيف بياكل فلوسك.",en:"Review this week's spending and find your biggest category."},
+ {ar:"اكتب فكرة واحدة في النوتس — أي فكرة، حتى لو صغيرة.",en:"Write one idea in your notes — any idea, even a small one."},
+ {ar:"يوم الراحة من الجيم: غسيل + طبخ مسبق لأيام الشغل.",en:"On a gym rest day: laundry + meal prep for work days."}];
+var PHASES=[
+ {arT:"المرحلة 1 — الثبات",enT:"Phase 1 — Consistency",ar:["الصلاة والأوراد في وقتها كل يوم","إنجليزي ساعة في اليوم","جيم 4 أيام في الأسبوع","نوم منتظم ومراجعة آخر اليوم","تسجيل المصاريف كل يوم"],en:["Five prayers + awrad on time, daily","English 1 hour a day","Gym 4 days a week","Regular sleep + end-of-day review","Log expenses daily"]},
+ {arT:"المرحلة 2 — رجوع البرمجة",enT:"Phase 2 — Back to programming",ar:["30 دقيقة برمجة في اليوم (مش أكتر في الأول)","مشروع صغير واحد يخلص للآخر","مراجعة أساسيات الداتابيز والنيتورك"],en:["30 minutes of programming a day (no more at first)","One small project, finished end to end","Review database & networking basics"]},
+ {arT:"المرحلة 3 — التسويق والسوفت سكيلز",enT:"Phase 3 — Marketing & soft skills",ar:["تتعلم تسوّق لنفسك وشغلك","مهارات تواصل وعرض قدام العملاء","بناء وجود مهني (LinkedIn)"],en:["Learn to market yourself and your work","Communication & presentation with clients","Build a professional presence (LinkedIn)"]},
+ {arT:"المرحلة 4 — الفلوس والاستثمار",enT:"Phase 4 — Money & investing",ar:["ميزانية شهرية ثابتة وملتزم بيها","تتعلم أساسيات الاستثمار قبل ما تحط فلوس","استثمار صغير منتظم ومتابعته من التطبيق"],en:["A fixed monthly budget you stick to","Learn investing basics before putting money in","Small regular investing, tracked in the app"]}];
+var THEMES=[{id:"caramel",c:"#d29a52"},{id:"forest",c:"#5fbf7f"},{id:"ocean",c:"#4fa3e3"},{id:"sand",c:"#b07d2b"},{id:"rose",c:"#e07ba7"}];
+var DAYS_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var DAYS_EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+/* ============ Firebase ============ */
+var firebaseConfig={apiKey:"AIzaSyCnEk-3bUt1IMNLMy4SpF9F7vM2efeuwts",authDomain:"life-os-942d7.firebaseapp.com",projectId:"life-os-942d7",storageBucket:"life-os-942d7.firebasestorage.app",messagingSenderId:"962615025622",appId:"1:962615025622:web:0313c9a41f5f9ef4a1ce77"};
+var fbAuth=null,fbDb=null,fbReady=false,currentUser=null,currentUid=null,unsubCloud=null,isRemoteUpdate=false,syncTimer=null,offlineMode=false,authMode="login";
+try{if(window.firebase&&firebase.apps!==undefined){if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.firestore();try{fbDb.enablePersistence({synchronizeTabs:true}).catch(function(){});}catch(e2){} fbReady=true;}}catch(e){fbReady=false;}
+
+/* ============ State ============ */
+var KEY="lifeos_hosting_v1";
+var todayKey=new Date().toLocaleDateString("en-CA");
+var S;
+function defState(){return{settings:{lang:"ar",theme:"caramel",shift:"morning",gymDays:[0,1,3,5],budget:0,shiftTimes:null,customPhases:null,customCats:null},days:{},expenses:[],investments:[],notes:[],books:[],library:[],workouts:[],phaseDone:{},apiKeys:[],ginoChat:[]};}
+function getPhases(){if(S.settings.customPhases&&S.settings.customPhases.length)return S.settings.customPhases;return JSON.parse(JSON.stringify(PHASES));}
+function getCats(kind,lang){var defs={exp:CATS,inv:INVT,meal:MEALT,note:NOTEK};if(S.settings.customCats&&S.settings.customCats[kind]&&S.settings.customCats[kind][lang]&&S.settings.customCats[kind][lang].length)return S.settings.customCats[kind][lang];return defs[kind][lang];}
+function storageKey(){return currentUid?KEY+"_"+currentUid:KEY;}
+function normalizeState(x){if(!x||!x.settings)return defState();var d=defState();for(var k in d){if(x[k]===undefined)x[k]=d[k];}for(var k2 in d.settings){if(x.settings[k2]===undefined)x.settings[k2]=d.settings[k2];}return x;}
+function load(){try{var raw=localStorage.getItem(storageKey());if(!raw&&currentUid)raw=localStorage.getItem(KEY);if(raw){S=normalizeState(JSON.parse(raw));return;}}catch(e){} S=defState();}
+function saveLocal(){try{localStorage.setItem(storageKey(),JSON.stringify(S));}catch(e){}}
+function save(){saveLocal();queueCloudSync();}
+var syncState="login";
+function setSyncBadge(state){syncState=state;var b=document.getElementById("syncBadge");if(!b||!S)return;var L=S.settings?S.settings.lang:"ar";var D=I[L]||I.ar;
+  if(state==="on"){b.textContent=D.syncOn;b.className="sync-badge on";}
+  else if(state==="busy"){b.textContent=D.syncBusy;b.className="sync-badge busy";}
+  else if(state==="off"){b.textContent=D.syncOff;b.className="sync-badge";}
+  else{b.textContent=D.syncLogin;b.className="sync-badge";}}
+function pushCloudNow(){if(!fbReady||!currentUid||!fbDb)return;setSyncBadge("busy");
+  fbDb.collection("users").doc(currentUid).set({data:S,email:currentUser?currentUser.email:"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){setSyncBadge("on");}).catch(function(){setSyncBadge("off");});}
+function queueCloudSync(){if(isRemoteUpdate)return;if(!fbReady||!currentUid)return;setSyncBadge("busy");if(syncTimer)clearTimeout(syncTimer);syncTimer=setTimeout(pushCloudNow,700);}
+function subscribeCloud(){if(unsubCloud){unsubCloud();unsubCloud=null;}if(!fbReady||!currentUid||!fbDb){setSyncBadge("off");return;}
+  unsubCloud=fbDb.collection("users").doc(currentUid).onSnapshot(function(snap){
+    if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+    if(snap.exists){var remote=snap.data();if(remote&&remote.data){var incoming=JSON.stringify(remote.data);if(incoming!==JSON.stringify(S)){isRemoteUpdate=true;S=normalizeState(remote.data);saveLocal();try{applyTheme();applyLang();renderAll();}catch(e){} isRemoteUpdate=false;}setSyncBadge("on");}}
+    else{pushCloudNow();}
+  },function(){setSyncBadge("off");});}
+function dayOf(k){if(!S.days[k])S.days[k]={type:"work",longDay:null,customTimeline:null,prayers:{},tasks:[],review:{},meals:[]};return S.days[k];}
+function t(k){return I[S.settings.lang][k]||k;}
+function fmt(n){return Number(n||0).toLocaleString("en-US");}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.style.display="block";setTimeout(function(){el.style.display="none";},1800);}
+load();
+
+/* ============ PWA manifest (inline) ============ */
+(function(){try{var m={name:"Life OS",short_name:"Life OS",display:"standalone",background_color:"#14100c",theme_color:"#14100c",start_url:"."};var l=document.getElementById("manifestLink");l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(m));}catch(e){}})();
+
+/* ============ Theme & Lang ============ */
+var swBox=document.getElementById("themeSwatches");
+THEMES.forEach(function(th){var b=document.createElement("button");b.type="button";b.className="swatch"+(S.settings.theme===th.id?" on":"");b.style.background=th.c;b.title=th.id;b.setAttribute("aria-label",th.id);b.addEventListener("click",function(){S.settings.theme=th.id;save();applyTheme();});swBox.appendChild(b);});
+function applyTheme(){document.documentElement.setAttribute("data-theme",S.settings.theme);Array.prototype.forEach.call(swBox.children,function(b,i){b.classList.toggle("on",THEMES[i].id===S.settings.theme);});}
+function applyLang(){
+  var L=S.settings.lang;document.documentElement.lang=L;document.documentElement.dir=(L==="ar"?"rtl":"ltr");
+  document.getElementById("langBtn").textContent=(L==="ar"?"English":"العربية");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){var v=I[L][el.getAttribute("data-i")];if(v)el.textContent=v;});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i-ph]"),function(el){var v=I[L][el.getAttribute("data-i-ph")];if(v)el.placeholder=v;});
+  fillSelects();renderTabs();renderGymSeg();
+  try{setSyncBadge(syncState);}catch(e){}
+  try{var sb=document.getElementById("authSubmit");if(sb)sb.textContent=(authMode==="signup"?t("authCreate"):t("authLogin"));}catch(e){}
+}
+document.getElementById("langBtn").addEventListener("click",function(){S.settings.lang=(S.settings.lang==="ar"?"en":"ar");save();applyLang();renderAll();});
+
+/* ============ Tabs ============ */
+var TABS=[["today","tabToday"],["gino","tabGino"],["money","tabMoney"],["health","tabHealth"],["notes","tabNotes"],["roadmap","tabRoad"],["control","tabControl"]];
+function renderTabs(){var box=document.getElementById("tabsIn");box.innerHTML="";TABS.forEach(function(tb){var b=document.createElement("button");b.type="button";b.textContent=t(tb[1]);b.dataset.view=tb[0];if(tb[0]===curView)b.className="on";b.addEventListener("click",function(){curView=tb[0];renderTabs();showView();if(tb[0]==="gino")renderGino();});box.appendChild(b);});}
+var curView="today";
+function showView(){TABS.forEach(function(tb){document.getElementById("view-"+tb[0]).classList.toggle("on",tb[0]===curView);});window.scrollTo({top:0});}
+
+/* ============ Selects ============ */
+function fillSelects(){var L=S.settings.lang;
+  fillSel("expCat",getCats("exp",L));fillSel("invType",getCats("inv",L));fillSel("mealType",getCats("meal",L));fillSel("noteKind",getCats("note",L));}
+function fillSel(id,arr){var el=document.getElementById(id);if(!el)return;var v=el.value;el.innerHTML="";arr.forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;el.appendChild(op);});if(v)el.value=v;}
+function renderGymSeg(){var L=S.settings.lang,seg=document.getElementById("gymDaysSeg");seg.innerHTML="";
+  for(var d=0;d<7;d++){(function(d){var b=document.createElement("button");b.type="button";b.textContent=(L==="ar"?DAYS_AR[d]:DAYS_EN[d]);if(S.settings.gymDays.indexOf(d)>=0)b.className="on";b.addEventListener("click",function(){var i=S.settings.gymDays.indexOf(d);if(i>=0)S.settings.gymDays.splice(i,1);else S.settings.gymDays.push(d);save();renderGymSeg();renderTimeline();});seg.appendChild(b);})(d);}}
+
+/* ============ Day controls ============ */
+var dateInput=document.getElementById("dateInput");dateInput.value=todayKey;
+var curDate=todayKey;
+function curDay(){return dayOf(curDate);}
+function isLongDay(){var d=curDay();if(d.longDay!==null&&d.longDay!==undefined)return d.longDay;var wd=new Date(curDate+"T12:00:00").getDay();return d.type==="work"&&(wd===5||wd===6);}
+function syncDayControls(){fillShiftTimeInputs();var d=curDay();document.getElementById("shiftSel").value=S.settings.shift;document.getElementById("dayTypeSel").value=d.type||"work";document.getElementById("longDayChk").checked=isLongDay();
+  var dt=new Date(curDate+"T12:00:00");document.getElementById("dateLine").textContent=(S.settings.lang==="ar"?DAYS_AR[dt.getDay()]:DAYS_EN[dt.getDay()])+" — "+curDate;}
+document.getElementById("shiftSel").addEventListener("change",function(e){S.settings.shift=e.target.value;save();renderTimeline();});
+document.getElementById("dayTypeSel").addEventListener("change",function(e){curDay().type=e.target.value;save();syncDayControls();renderTimeline();});
+document.getElementById("longDayChk").addEventListener("change",function(e){curDay().longDay=e.target.checked;save();renderTimeline();});
+dateInput.addEventListener("change",function(e){if(e.target.value){curDate=e.target.value;renderAll();}});
+
+/* ============ Prayer times ============ */
+var timings=null,timingsLive=false;
+function fetchPrayers(){var d=new Date(curDate+"T12:00:00");var ds=("0"+d.getDate()).slice(-2)+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+d.getFullYear();
+  fetch("https://api.aladhan.com/v1/timingsByCity/"+ds+"?city=Cairo&country=Egypt&method=5").then(function(r){return r.json();}).then(function(j){if(j&&j.data&&j.data.timings){timings=j.data.timings;timingsLive=true;renderPrayers();tickCountdown();}}).catch(function(){timings=FALLBACK;timingsLive=false;renderPrayers();});
+  timings=FALLBACK;renderPrayers();}
+function pTime(k){if(!timings)return"--:--";return String(timings[k]||"").slice(0,5);}
+function renderPrayers(){var box=document.getElementById("prayersBox");var d=curDay();var nx=nextPrayer();
+  box.innerHTML=PRAYERS.map(function(p){var done=!!d.prayers[p.k];return '<div class="prayer'+(done?" done":"")+((nx&&nx.k===p.k)?" next":"")+'"><label><input type="checkbox" data-prayer="'+p.k+'" '+(done?"checked":"")+' /><span>'+(S.settings.lang==="ar"?p.ar:p.en)+'</span></label><div class="pt">'+pTime(p.k)+'</div></div>';}).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-prayer]"),function(cb){cb.addEventListener("change",function(){curDay().prayers[cb.getAttribute("data-prayer")]=cb.checked;save();renderPrayers();renderKpis();});});
+  document.getElementById("prayerSrc").textContent=timingsLive?t("prayerLive"):t("prayerFallback");}
+function nextPrayer(){if(!timings)return null;var now=new Date();var isToday=(curDate===todayKey);
+  for(var i=0;i<PRAYERS.length;i++){var p=PRAYERS[i];var parts=pTime(p.k).split(":");var dt=new Date(curDate+"T00:00:00");dt.setHours(+parts[0],+parts[1],0,0);
+    if(!isToday||dt>now)return{k:p.k,ar:p.ar,en:p.en,at:dt};}
+  var f=pTime("Fajr").split(":");var nd=new Date(curDate+"T00:00:00");nd.setDate(nd.getDate()+1);nd.setHours(+f[0],+f[1],0,0);return{k:"Fajr",ar:"الفجر",en:"Fajr",at:nd};}
+function tickCountdown(){var nx=nextPrayer();if(!nx)return;document.getElementById("nextPrayerName").textContent=(S.settings.lang==="ar"?nx.ar:nx.en)+" — "+pTime(nx.k);
+  if(curDate!==todayKey){document.getElementById("countdownTxt").textContent="—";return;}
+  var diff=nx.at-new Date();if(diff<0)diff=0;var h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+  document.getElementById("countdownTxt").textContent=("0"+h).slice(-2)+":"+("0"+m).slice(-2)+":"+("0"+s).slice(-2);}
+setInterval(tickCountdown,1000);
+
+/* ============ Timeline ============ */
+function B(tm,ar,en,tag){return{tm:tm,ar:ar,en:en,tag:tag||""};}
+function getShiftTimes(){if(S.settings.shiftTimes&&S.settings.shiftTimes.morning)return S.settings.shiftTimes;return{morning:["08:00","16:00"],evening:["16:00","00:00"],night:["00:00","08:00"]};}
+function shiftRange(s){var v=getShiftTimes()[s]||getShiftTimes().morning;return v[0]+" \u2013 "+v[1];}
+function addHours(tm,h){var p=String(tm||"00:00").split(":");var x=(parseInt(p[0],10)+h)%24;return("0"+x).slice(-2)+":"+(p[1]||"00");}
+function longRange(s){var v=getShiftTimes()[s]||getShiftTimes().morning;return v[0]+" \u2013 "+addHours(v[0],12);}
+function buildTimeline(){var cd=curDay();if(cd.customTimeline&&cd.customTimeline.length)return cd.customTimeline.map(function(b){return B(b.tm,b.txt,b.txt,"");});var d=curDay(),shift=(S.settings&&S.settings.shift)||"morning",type=d.type||"work",wd=new Date(curDate+"T12:00:00").getDay(),gym=S.settings.gymDays.indexOf(wd)>=0,long=isLongDay(),out=[];
+  if(type==="off"){out.push(B("05:00","الفجر + الأوراد","Fajr + awrad",""));out.push(B("08:00","فطار وتجهيز على مهلك","Breakfast, slow morning",""));
+    if(gym)out.push(B("10:00","الجيم","Gym","gym"));
+    out.push(B("12:00","مذاكرة / بلوك تطوير","Study / development block","study"));out.push(B("15:00","غسيل وطبخ وترتيب الشقة","Laundry, cooking, flat chores","home"));
+    out.push(B("18:00","قراءة","Reading",""));out.push(B("22:30","النوم","Sleep",""));return out;}
+  if(type==="travel"){out.push(B("05:00","الفجر + الأوراد","Fajr + awrad",""));out.push(B("07:00","تجهيز شنطة السفر","Pack the travel bag","travel"));
+    if(shift==="morning")out.push(B(shiftRange("morning"),"شغل (لو يوم شغل) وبعدها التحرك للبلد","Work (if a work day), then travel home","work"));
+    out.push(B("16:30","السفر للبلد","Travel home","travel"));out.push(B("20:00","وقت مع الأهل وراحة","Family time & rest",""));out.push(B("23:00","النوم","Sleep",""));return out;}
+  if(long){out.push(B("05:00","الفجر + الأوراد وفطار","Fajr + awrad & breakfast",""));
+    if(shift==="morning"){out.push(B("07:25","تحرك — أذكار الصباح في الطريق","Commute — morning adhkar","commute"));out.push(B(longRange(shift),"شغل 12 ساعة — مذاكرة خفيفة في الفجوات بس","12-hour work — light study in gaps only","work"));out.push(B("20:35","رجوع — أذكار المساء","Return — evening adhkar","commute"));}
+    else if(shift==="evening"){out.push(B("11:00","صحيان + الظهر وفطار","Wake + Dhuhr & breakfast",""));out.push(B("15:25","تحرك — أذكار في الطريق","Commute — adhkar","commute"));out.push(B(longRange(shift),"شغل 12 ساعة","12-hour work","work"));out.push(B("04:35","رجوع وراحة","Return & rest","commute"));}
+    else{out.push(B("15:00","صحيان + العصر","Wake + Asr",""));out.push(B("18:00","جيم خفيف / مشي","Light gym / walk",""));out.push(B("23:25","تحرك — أذكار في الطريق","Commute — adhkar","commute"));out.push(B(longRange(shift),"شغل 12 ساعة","12-hour work","work"));out.push(B("12:35","رجوع ونوم","Return & sleep","commute"));}
+    out.push(B("21:15","عشا وتجهيز بكرة","Dinner & prep tomorrow",""));out.push(B("22:30","النوم — يوم طويل وخلص","Sleep — long day done",""));return out;}
+  if(shift==="morning"){out.push(B("05:00","الفجر + الأوراد","Fajr + awrad",""));out.push(B("06:00","فطار وتجهيز","Breakfast & get ready",""));
+    out.push(B("07:25","تحرك — أذكار الصباح (مشي 10 + مترو 10 + مشي 10)","Commute — morning adhkar (walk 10 + metro 10 + walk 10)","commute"));
+    out.push(B(shiftRange("morning"),"شغل — الظهر والعصر في الشغل، والمذاكرة في الفجوات (إنجليزي / داتابيز)","Work — Dhuhr & Asr at work, study in the gaps (English / databases)","work"));
+    out.push(B("16:35","رجوع — أذكار المساء + مراجعة خفيفة","Return — evening adhkar + light review","commute"));
+    out.push(B("17:00","راحة نص ساعة وسناك","30-min rest & snack",""));
+    if(gym)out.push(B("17:30 – 19:00","الجيم","Gym","gym"));else out.push(B("17:30","مشي / شغل بيت (غسيل أو طبخ)","Walk / home chores (laundry or cooking)","home"));
+    out.push(B("19:30","عشا + تجهيز غدا بكرة وشنطة الشغل","Dinner + prep tomorrow's lunch & bag","home"));
+    out.push(B("20:00 – 21:30","بلوك التطوير — حاجة واحدة بس في اليوم (إنجليزي ساعة / برمجة / قراءة)","Development block — one thing only (English hour / programming / reading)","study"));
+    out.push(B("21:30","قراءة خفيفة وتهدئة","Light reading & wind down",""));out.push(B("22:30","النوم","Sleep",""));return out;}
+  if(shift==="evening"){out.push(B("06:00","الفجر ثم النوم","Fajr, then sleep",""));out.push(B("13:00","صحيان + الظهر وفطار","Wake + Dhuhr & breakfast",""));
+    if(gym)out.push(B("13:45 – 15:00","الجيم قبل الشغل","Gym before work","gym"));
+    out.push(B("15:10","العصر وتجهيز","Asr & get ready",""));out.push(B("15:25","تحرك — أذكار في الطريق","Commute — adhkar","commute"));
+    out.push(B(shiftRange("evening"),"شغل خفيف — مذاكرة في فجواته (إنجليزي / داتابيز)","Light work — study in its gaps (English / databases)","work"));
+    out.push(B("00:35","رجوع + عشا خفيف","Return + light dinner","commute"));out.push(B("01:30","طبخ / غسيل لو محتاج","Cooking / laundry if needed","home"));out.push(B("02:30","قراءة وتهدئة","Reading & wind down",""));return out;}
+  /* night */
+  out.push(B(shiftRange("night"),"شغل هادي جدًا — بلوكات مذاكرة وتركيز (برمجة / إنجليزي / قراءة)","Very quiet work — study & focus blocks (programming / English / reading)","work"));
+  out.push(B("08:35","رجوع — أذكار الصباح + فطار","Return — morning adhkar + breakfast","commute"));out.push(B("09:30 – 15:30","النوم الأساسي","Main sleep",""));
+  out.push(B("15:45","صحيان + العصر","Wake + Asr",""));if(gym)out.push(B("16:30 – 17:45","الجيم","Gym","gym"));
+  out.push(B("18:30","عشا وتجهيز أكل الشغل","Dinner & prep work food","home"));out.push(B("20:00","راحة / أهل / قراءة","Rest / family / reading",""));
+  out.push(B("21:30 – 23:00","قيلولة قبل الشغل","Nap before work",""));out.push(B("23:25","تحرك — أذكار المساء","Commute — evening adhkar","commute"));return out;}
+function renderTimeline(){var L=S.settings.lang;document.getElementById("timelineBox").innerHTML=buildTimeline().map(function(b){return '<li><span class="tm">'+esc(b.tm)+'</span><span>'+esc(L==="ar"?b.ar:b.en)+'</span>'+(b.tag?'<span class="tag">'+esc(b.tag)+'</span>':"")+'</li>';}).join("");
+  var idx=Math.floor((new Date(curDate+"T12:00:00")-new Date("2026-01-01T12:00:00"))/86400000);if(idx<0)idx=0;var idea=IDEAS[idx%IDEAS.length];
+  document.getElementById("ideaBox").innerHTML="<strong>"+t("ideaTitle")+":</strong> "+esc(L==="ar"?idea.ar:idea.en);if(typeof timelineEditing!=="undefined"&&timelineEditing&&!document.getElementById("schedEditor").contains(document.activeElement))renderScheduleEditor();}
+
+/* ============ Schedule editor & shift times ============ */
+var timelineEditing=false;
+function fillShiftTimeInputs(){var st=getShiftTimes();function set(id,v){var el=document.getElementById(id);if(el&&document.activeElement!==el)el.value=v;}
+  set("stMorningStart",st.morning[0]);set("stMorningEnd",st.morning[1]);set("stEveningStart",st.evening[0]);set("stEveningEnd",st.evening[1]);set("stNightStart",st.night[0]);set("stNightEnd",st.night[1]);}
+document.getElementById("saveShiftTimesBtn").addEventListener("click",function(){function g(id,fb){var el=document.getElementById(id);return(el&&el.value)?el.value:fb;}var cur=getShiftTimes();
+  S.settings.shiftTimes={morning:[g("stMorningStart",cur.morning[0]),g("stMorningEnd",cur.morning[1])],evening:[g("stEveningStart",cur.evening[0]),g("stEveningEnd",cur.evening[1])],night:[g("stNightStart",cur.night[0]),g("stNightEnd",cur.night[1])]};
+  save();fillShiftTimeInputs();renderTimeline();toast(t("saved"));});
+document.getElementById("resetShiftTimesBtn").addEventListener("click",function(){S.settings.shiftTimes=null;save();fillShiftTimeInputs();renderTimeline();toast(t("saved"));});
+function schedRow(tm,txt){var row=document.createElement("div");row.className="sched-row";
+  var ti=document.createElement("input");ti.className="tm-in";ti.value=tm||"";ti.placeholder=t("blockTimePh");ti.setAttribute("aria-label",t("blockTimePh"));
+  var tt=document.createElement("input");tt.className="tt-in";tt.value=txt||"";tt.placeholder=t("blockTitlePh");tt.setAttribute("aria-label",t("blockTitlePh"));
+  var del=document.createElement("button");del.type="button";del.className="iconbtn";del.textContent="✕";del.setAttribute("aria-label","delete");
+  del.addEventListener("click",function(){row.remove();});
+  row.appendChild(ti);row.appendChild(tt);row.appendChild(del);return row;}
+function renderScheduleEditor(){var box=document.getElementById("schedRows");if(!box)return;box.innerHTML="";var L=S.settings.lang;
+  buildTimeline().forEach(function(b){box.appendChild(schedRow(b.tm,L==="ar"?b.ar:b.en));});}
+document.getElementById("schedToggleBtn").addEventListener("click",function(){timelineEditing=!timelineEditing;document.getElementById("schedEditor").style.display=timelineEditing?"block":"none";if(timelineEditing)renderScheduleEditor();});
+document.getElementById("schedAddBtn").addEventListener("click",function(){var box=document.getElementById("schedRows");var r=schedRow("","");box.appendChild(r);var inp=r.querySelector(".tt-in");if(inp)inp.focus();});
+document.getElementById("schedSaveBtn").addEventListener("click",function(){var rows=document.querySelectorAll("#schedRows .sched-row");var out=[];
+  Array.prototype.forEach.call(rows,function(r){var tm=r.querySelector(".tm-in").value.trim();var txt=r.querySelector(".tt-in").value.trim();if(txt)out.push({tm:tm,txt:txt});});
+  curDay().customTimeline=out.length?out:null;save();renderTimeline();toast(t("saved"));});
+document.getElementById("schedResetBtn").addEventListener("click",function(){curDay().customTimeline=null;save();renderTimeline();if(timelineEditing)renderScheduleEditor();toast(t("saved"));});
+
+/* ============ Tasks ============ */
+var editingTaskIdx=null;
+document.getElementById("taskForm").addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("taskInput").value.trim();if(!v)return;if(editingTaskIdx!==null&&curDay().tasks[editingTaskIdx]){curDay().tasks[editingTaskIdx].txt=v;editingTaskIdx=null;}else{curDay().tasks.push({txt:v,done:false});}document.getElementById("taskInput").value="";save();renderTasks();renderKpis();toast(t("saved"));});
+function renderTasks(){var box=document.getElementById("tasksBox");var tasks=curDay().tasks;
+  if(!tasks.length){box.innerHTML='<p class="muted small">'+t("noData")+"</p>";return;}
+  box.innerHTML="";tasks.forEach(function(tk,i){var div=document.createElement("div");div.className="task"+(tk.done?" done":"");
+    div.innerHTML='<label><input type="checkbox" '+(tk.done?"checked":"")+' /><span>'+esc(tk.txt)+'</span></label>';
+    var ed=document.createElement("button");ed.type="button";ed.className="iconbtn";ed.textContent="✎";ed.title=t("editBtn");ed.setAttribute("aria-label","edit");
+    ed.addEventListener("click",function(){editingTaskIdx=i;document.getElementById("taskInput").value=tk.txt;document.getElementById("taskInput").focus();});
+    var del=document.createElement("button");del.type="button";del.className="iconbtn";del.textContent="✕";del.setAttribute("aria-label","delete");
+    del.addEventListener("click",function(){if(editingTaskIdx===i)editingTaskIdx=null;curDay().tasks.splice(i,1);save();renderTasks();renderKpis();renderWeek();});
+    div.querySelector("input").addEventListener("change",function(ev){curDay().tasks[i].done=ev.target.checked;save();renderTasks();renderKpis();renderWeek();});
+    div.appendChild(ed);div.appendChild(del);box.appendChild(div);});}
+
+/* ============ Review ============ */
+function renderReview(){var r=curDay().review||{};document.getElementById("moodSel").value=r.mood||"";document.getElementById("energySel").value=r.energy||"";document.getElementById("sleepInput").value=r.sleep||"";document.getElementById("winInput").value=r.win||"";}
+document.getElementById("saveReviewBtn").addEventListener("click",function(){curDay().review={mood:document.getElementById("moodSel").value,energy:document.getElementById("energySel").value,sleep:document.getElementById("sleepInput").value,win:document.getElementById("winInput").value};save();toast(t("saved"));renderKpis();});
+
+/* ============ KPIs & Week ============ */
+function renderKpis(){var d=curDay();var pd=PRAYERS.filter(function(p){return d.prayers[p.k];}).length;var td=d.tasks.filter(function(x){return x.done;}).length;
+  document.getElementById("todayKpis").innerHTML=kpi(pd+" / 5",t("prayersDone"))+kpi(td+" / "+d.tasks.length,t("tasksDone"))+kpi(d.meals.length,t("mealsToday"));
+  var wk0=new Date();wk0.setDate(wk0.getDate()-6);var gymCount=0;Object.keys(S.days).forEach(function(k){var dt=new Date(k+"T12:00:00");if(dt>=wk0&&S.settings.gymDays.indexOf(dt.getDay())>=0&&S.days[k].workoutDone)gymCount++;});
+  document.getElementById("healthKpis").innerHTML=kpi(gymCount,t("gymWeek"))+kpi(S.workouts.length,t("workoutsCount")) ;}
+function kpi(v,k){return '<div class="kpi"><div class="v">'+esc(v)+'</div><div class="k">'+esc(k)+'</div></div>';}
+function renderWeek(){var chart=document.getElementById("weekChart");var html="";var fullPray=0,totDone=0,totAll=0;
+  for(var i=6;i>=0;i--){var dt=new Date();dt.setDate(dt.getDate()-i);var k=dt.toLocaleDateString("en-CA");var d=S.days[k];var pct=0;
+    if(d&&d.tasks.length){pct=Math.round(d.tasks.filter(function(x){return x.done;}).length/d.tasks.length*100);totDone+=d.tasks.filter(function(x){return x.done;}).length;totAll+=d.tasks.length;}
+    if(d&&PRAYERS.every(function(p){return d.prayers[p.k];}))fullPray++;
+    html+='<div class="col"><div class="fill" style="height:'+Math.max(pct,3)+'%"></div><div class="lb">'+(S.settings.lang==="ar"?DAYS_AR[dt.getDay()].slice(0,5):DAYS_EN[dt.getDay()].slice(0,3))+" "+pct+'%</div></div>';}
+  chart.innerHTML=html;
+  document.getElementById("weekKpis").innerHTML=kpi(fullPray+" / 7",t("streak"))+kpi(totAll?Math.round(totDone/totAll*100)+"%":"—",t("tasksDone"));}
+
+/* ============ Edit helpers ============ */
+function setBanner(id,on){var b=document.getElementById(id);if(b)b.classList.toggle("show",!!on);}
+function confirmBtn(btn,fn){var orig=btn.dataset.orig||btn.textContent;btn.dataset.orig=orig;if(btn.dataset.confirm==="1"){btn.dataset.confirm="";btn.textContent=orig;btn.style.color="";fn();}else{btn.dataset.confirm="1";btn.textContent=t("confirmDelete");btn.style.color="var(--bad)";setTimeout(function(){if(btn.dataset.confirm==="1"){btn.dataset.confirm="";btn.textContent=orig;btn.style.color="";}},2600);}}
+function actionBtns(editFn,delFn){var wrap=document.createElement("div");wrap.className="item-actions";var ed=document.createElement("button");ed.type="button";ed.className="btn small";ed.textContent="✎ "+t("editBtn");ed.addEventListener("click",editFn);var del=document.createElement("button");del.type="button";del.className="btn small danger";del.textContent="✕ "+t("deleteBtn");del.addEventListener("click",function(){confirmBtn(del,delFn);});wrap.appendChild(ed);wrap.appendChild(del);return wrap;}
+
+/* ============ Money ============ */
+var editingExpId=null;
+function cancelExpEdit(){editingExpId=null;setBanner("expEditBanner",false);document.getElementById("expForm").reset();document.getElementById("expDate").value=todayKey;}
+document.getElementById("expCancelEdit").addEventListener("click",cancelExpEdit);
+document.getElementById("expForm").addEventListener("submit",function(e){e.preventDefault();var title=document.getElementById("expTitle").value.trim();var amt=parseFloat(document.getElementById("expAmount").value);if(!title||isNaN(amt))return;
+  var data={title:title,amount:amt,cat:document.getElementById("expCat").value,date:document.getElementById("expDate").value||todayKey};
+  if(editingExpId!==null){S.expenses.forEach(function(x){if(x.id===editingExpId){x.title=data.title;x.amount=data.amount;x.cat=data.cat;x.date=data.date;}});editingExpId=null;setBanner("expEditBanner",false);}
+  else{S.expenses.push({id:Date.now(),title:data.title,amount:data.amount,cat:data.cat,date:data.date});}
+  save();e.target.reset();document.getElementById("expDate").value=todayKey;renderMoney();toast(t("saved"));});
+document.getElementById("budgetInput").addEventListener("change",function(e){S.settings.budget=parseFloat(e.target.value)||0;save();renderMoney();});
+function monthExpenses(){var ym=todayKey.slice(0,7);return S.expenses.filter(function(x){return (x.date||"").slice(0,7)===ym;});}
+function renderMoney(){document.getElementById("budgetInput").value=S.settings.budget||"";var me=monthExpenses();var tot=me.reduce(function(a,x){return a+x.amount;},0);
+  var bud=S.settings.budget||0;var left=bud-tot;
+  document.getElementById("moneyKpis").innerHTML=kpi(fmt(tot)+" EGP",t("spentMonth"))+(bud?kpi(fmt(Math.abs(left))+" EGP",left>=0?t("leftBudget"):t("overBudget")):"");
+  document.getElementById("budgetBar").innerHTML=bud?('<div class="bar"><i style="width:'+Math.min(100,Math.round(tot/bud*100))+'%"></i></div><p class="small muted">'+fmt(tot)+" / "+fmt(bud)+" EGP — "+Math.round(tot/bud*100)+"% "+t("ofBudget")+"</p>"):"";
+  var byCat={};me.forEach(function(x){byCat[x.cat]=(byCat[x.cat]||0)+x.amount;});var max=Math.max.apply(null,Object.values(byCat).concat([1]));
+  document.getElementById("catBars").innerHTML=Object.keys(byCat).length?Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];}).map(function(c){return '<div class="catbar"><span class="nm">'+esc(c)+'</span><span class="bar"><i style="width:'+Math.round(byCat[c]/max*100)+'%"></i></span><span class="num">'+fmt(byCat[c])+"</span></div>";}).join(""):'<p class="muted small">'+t("noData")+"</p>";
+  var tb=document.querySelector("#expTable tbody");tb.innerHTML="";S.expenses.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");}).slice(0,60).forEach(function(x){var tr=document.createElement("tr");tr.innerHTML="<td>"+esc(x.title)+"</td><td>"+esc(x.cat)+"</td><td>"+esc(x.date)+'</td><td class="num">'+fmt(x.amount)+"</td>";var td=document.createElement("td");td.appendChild(actionBtns(function(){editingExpId=x.id;document.getElementById("expTitle").value=x.title;document.getElementById("expAmount").value=x.amount;document.getElementById("expCat").value=x.cat;document.getElementById("expDate").value=x.date||todayKey;setBanner("expEditBanner",true);window.scrollTo({top:0,behavior:"smooth"});document.getElementById("expTitle").focus();},function(){if(editingExpId===x.id)cancelExpEdit();S.expenses=S.expenses.filter(function(y){return y.id!==x.id;});save();renderMoney();}));tr.appendChild(td);tb.appendChild(tr);});
+  renderMoneyAnalysis();}
+function renderMoneyAnalysis(){var kBox=document.getElementById("analysisKpis");if(!kBox)return;var nowD=new Date();var ym=todayKey.slice(0,7);var pmD=new Date(nowD.getFullYear(),nowD.getMonth()-1,1);var pym=pmD.toLocaleDateString("en-CA").slice(0,7);
+  var me=monthExpenses();var tot=me.reduce(function(a,x){return a+x.amount;},0);var last=S.expenses.filter(function(x){return (x.date||"").slice(0,7)===pym;}).reduce(function(a,x){return a+x.amount;},0);
+  var dayOfMonth=nowD.getDate();var daysInMonth=new Date(nowD.getFullYear(),nowD.getMonth()+1,0).getDate();var avg=dayOfMonth?tot/dayOfMonth:0;var proj=avg*daysInMonth;
+  var diff=last?Math.round((tot-last)/last*100):null;var byCat={};me.forEach(function(x){byCat[x.cat]=(byCat[x.cat]||0)+x.amount;});var topCat=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];})[0];
+  var biggest=me.slice().sort(function(a,b){return b.amount-a.amount;})[0];var ti=S.investments.reduce(function(a,x){return a+x.inn;},0),tn=S.investments.reduce(function(a,x){return a+x.now;},0);var roi=ti?Math.round((tn-ti)/ti*1000)/10:0;
+  kBox.innerHTML=kpi(fmt(Math.round(avg))+" EGP",t("dailyAvg"))+kpi(fmt(Math.round(proj))+" EGP",t("projected"))+kpi(fmt(last)+" EGP",t("lastMonth"))+(diff!==null?kpi((diff>=0?"+":"")+diff+"%",t("vsLast")):"")+kpi(me.length,t("expCount"))+(ti?kpi((roi>=0?"+":"")+roi+"%",t("roiLbl")):"");
+  var trend=document.getElementById("trendChart");var th="";var max7=1;var vals=[];for(var i=6;i>=0;i--){var dt=new Date();dt.setDate(dt.getDate()-i);var k=dt.toLocaleDateString("en-CA");var v=S.expenses.filter(function(x){return x.date===k;}).reduce(function(a,x){return a+x.amount;},0);vals.push({k:k,v:v,dt:dt});if(v>max7)max7=v;}
+  vals.forEach(function(o){th+='<div class="col"><div class="vl">'+(o.v?fmt(o.v):"")+'</div><div class="fill" style="height:'+Math.max(4,Math.round(o.v/max7*62))+'%"></div><div class="lb">'+(S.settings.lang==="ar"?DAYS_AR[o.dt.getDay()].slice(0,5):DAYS_EN[o.dt.getDay()].slice(0,3))+" "+o.k.slice(5)+"</div></div>";});trend.innerHTML=th;
+  var byType={};S.investments.forEach(function(x){byType[x.type]=(byType[x.type]||0)+x.now;});var maxT=Math.max.apply(null,Object.values(byType).concat([1]));
+  document.getElementById("invAlloc").innerHTML=Object.keys(byType).length?Object.keys(byType).sort(function(a,b){return byType[b]-byType[a];}).map(function(c){return '<div class="catbar"><span class="nm">'+esc(c)+'</span><span class="bar"><i style="width:'+Math.round(byType[c]/maxT*100)+'%"></i></span><span class="num">'+fmt(byType[c])+"</span></div>";}).join(""):'<p class="muted small">'+t("noData")+"</p>";
+  var ins=[];var bud=S.settings.budget||0;
+  if(!me.length&&!S.investments.length){ins.push(t("noData"));}
+  if(bud&&proj>bud)ins.push("<strong>"+t("projected")+":</strong> "+fmt(Math.round(proj))+" EGP — "+t("overBudget")+" "+fmt(Math.round(proj-bud))+" EGP "+t("ofBudget"));
+  if(topCat&&tot)ins.push("<strong>"+t("topCat")+":</strong> "+esc(topCat)+" — "+fmt(byCat[topCat])+" EGP ("+Math.round(byCat[topCat]/tot*100)+"% )");
+  if(biggest)ins.push("<strong>"+t("biggestExp")+":</strong> "+esc(biggest.title)+" — "+fmt(biggest.amount)+" EGP ("+esc(biggest.date||"")+")");
+  if(diff!==null)ins.push("<strong>"+t("vsLast")+":</strong> "+(diff>=0?"+":"")+diff+"% ("+fmt(tot)+" vs "+fmt(last)+" EGP)");
+  if(ti)ins.push("<strong>"+t("roiLbl")+":</strong> "+(roi>=0?"+":"")+roi+"% — "+fmt(tn-ti)+" EGP");
+  document.getElementById("moneyInsights").innerHTML=ins.map(function(x){return '<div class="insight">'+x+"</div>";}).join("");}
+var editingInvId=null;
+function cancelInvEdit(){editingInvId=null;setBanner("invEditBanner",false);document.getElementById("invForm").reset();}
+document.getElementById("invCancelEdit").addEventListener("click",cancelInvEdit);
+document.getElementById("invForm").addEventListener("submit",function(e){e.preventDefault();var name=document.getElementById("invName").value.trim();var inn=parseFloat(document.getElementById("invIn").value),now=parseFloat(document.getElementById("invNow").value);if(!name||isNaN(inn)||isNaN(now))return;
+  if(editingInvId!==null){S.investments.forEach(function(x){if(x.id===editingInvId){x.name=name;x.type=document.getElementById("invType").value;x.inn=inn;x.now=now;}});editingInvId=null;setBanner("invEditBanner",false);}
+  else{S.investments.push({id:Date.now(),name:name,type:document.getElementById("invType").value,inn:inn,now:now});}
+  save();e.target.reset();renderInv();renderMoneyAnalysis();toast(t("saved"));});
+function renderInv(){var ti=S.investments.reduce(function(a,x){return a+x.inn;},0),tn=S.investments.reduce(function(a,x){return a+x.now;},0),pl=tn-ti;
+  document.getElementById("invKpis").innerHTML=kpi(fmt(ti)+" EGP",t("totalInv"))+kpi(fmt(tn)+" EGP",t("totalNow"))+'<div class="kpi"><div class="v '+(pl>=0?"pos":"neg")+'">'+fmt(pl)+' EGP</div><div class="k">'+t("totalPL")+"</div></div>";
+  var bw="";if(S.investments.length){var sorted=S.investments.slice().sort(function(a,b){return (b.now-b.inn)-(a.now-a.inn);});var best=sorted[0],worst=sorted[sorted.length-1];
+    bw='<p><strong>'+t("bestInv")+':</strong> '+esc(best.name)+' <span class="'+((best.now-best.inn)>=0?"pos":"neg")+'">'+fmt(best.now-best.inn)+' EGP</span></p>'+(sorted.length>1?'<p><strong>'+t("worstInv")+':</strong> '+esc(worst.name)+' <span class="'+((worst.now-worst.inn)>=0?"pos":"neg")+'">'+fmt(worst.now-worst.inn)+" EGP</span></p>":"");}
+  document.getElementById("invBestWorst").innerHTML=bw;
+  var tb=document.querySelector("#invTable tbody");tb.innerHTML="";S.investments.forEach(function(x){var d=x.now-x.inn;var tr=document.createElement("tr");tr.innerHTML="<td>"+esc(x.name)+"</td><td>"+esc(x.type)+'</td><td class="num">'+fmt(x.inn)+'</td><td class="num">'+fmt(x.now)+'</td><td class="num '+(d>=0?"pos":"neg")+'">'+fmt(d)+"</td>";var td=document.createElement("td");td.appendChild(actionBtns(function(){editingInvId=x.id;document.getElementById("invName").value=x.name;document.getElementById("invType").value=x.type;document.getElementById("invIn").value=x.inn;document.getElementById("invNow").value=x.now;setBanner("invEditBanner",true);document.getElementById("invName").focus();},function(){if(editingInvId===x.id)cancelInvEdit();S.investments=S.investments.filter(function(y){return y.id!==x.id;});save();renderInv();renderMoneyAnalysis();}));tr.appendChild(td);tb.appendChild(tr);});
+  renderMoneyAnalysis();}
+
+/* ============ Health ============ */
+var editingWoId=null,editingMealIdx=null,editingMealDate=null;
+function cancelWoEdit(){editingWoId=null;setBanner("woEditBanner",false);document.getElementById("woForm").reset();document.getElementById("woDate").value=todayKey;}
+function cancelMealEdit(){editingMealIdx=null;editingMealDate=null;setBanner("mealEditBanner",false);document.getElementById("mealName").value="";}
+document.getElementById("woCancelEdit").addEventListener("click",cancelWoEdit);
+document.getElementById("mealCancelEdit").addEventListener("click",cancelMealEdit);
+document.getElementById("woForm").addEventListener("submit",function(e){e.preventDefault();var m=document.getElementById("woMuscle").value.trim();if(!m)return;var dt=document.getElementById("woDate").value||todayKey;
+  if(editingWoId!==null){S.workouts.forEach(function(x){if(x.id===editingWoId){x.muscle=m;x.notes=document.getElementById("woNotes").value;x.date=dt;}});editingWoId=null;setBanner("woEditBanner",false);}
+  else{S.workouts.push({id:Date.now(),muscle:m,notes:document.getElementById("woNotes").value,date:dt});}
+  dayOf(dt).workoutDone=true;save();e.target.reset();document.getElementById("woDate").value=todayKey;renderHealth();toast(t("saved"));});
+document.getElementById("mealForm").addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("mealName").value.trim();if(!n)return;var dt=document.getElementById("mealDate").value||todayKey;
+  if(editingMealIdx!==null&&editingMealDate){var dm=dayOf(editingMealDate).meals[editingMealIdx];if(dm){dm.name=n;dm.type=document.getElementById("mealType").value;}editingMealIdx=null;editingMealDate=null;setBanner("mealEditBanner",false);}
+  else{dayOf(dt).meals.push({id:Date.now(),name:n,type:document.getElementById("mealType").value});}
+  var w=document.getElementById("weightInput").value;if(w)dayOf(dt).weight=parseFloat(w);
+  save();document.getElementById("mealName").value="";renderHealth();renderKpis();toast(t("saved"));});
+function renderHealth(){var wl=document.getElementById("woList");wl.innerHTML="";var sorted=S.workouts.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");}).slice(0,20);
+  if(!sorted.length)wl.innerHTML='<p class="muted small">'+t("noData")+"</p>";
+  sorted.forEach(function(w){var div=document.createElement("div");div.className="note";div.innerHTML='<span class="nt">'+esc(w.muscle)+'</span> <span class="muted small">'+esc(w.date)+"</span>"+(w.notes?"<div>"+esc(w.notes)+"</div>":"");div.appendChild(actionBtns(function(){editingWoId=w.id;document.getElementById("woMuscle").value=w.muscle;document.getElementById("woNotes").value=w.notes||"";document.getElementById("woDate").value=w.date||todayKey;setBanner("woEditBanner",true);document.getElementById("woMuscle").focus();},function(){if(editingWoId===w.id)cancelWoEdit();S.workouts=S.workouts.filter(function(x){return x.id!==w.id;});save();renderHealth();}));wl.appendChild(div);});
+  var ml=document.getElementById("mealList");ml.innerHTML="";var meals=curDay().meals;
+  if(!meals.length)ml.innerHTML='<p class="muted small">'+t("noData")+"</p>";
+  meals.forEach(function(m,idx){var div=document.createElement("div");div.className="note";div.innerHTML='<span class="tag">'+esc(m.type)+"</span> "+esc(m.name);div.appendChild(actionBtns(function(){editingMealIdx=idx;editingMealDate=curDate;document.getElementById("mealName").value=m.name;document.getElementById("mealType").value=m.type;document.getElementById("mealDate").value=curDate;setBanner("mealEditBanner",true);document.getElementById("mealName").focus();},function(){if(editingMealIdx===idx)cancelMealEdit();curDay().meals.splice(idx,1);save();renderHealth();renderKpis();}));ml.appendChild(div);});
+  renderKpis();}
+
+/* ============ Notes & Books ============ */
+var editingNoteId=null;
+function cancelNoteEdit(){editingNoteId=null;setBanner("noteEditBanner",false);document.getElementById("noteForm").reset();}
+document.getElementById("noteCancelEdit").addEventListener("click",cancelNoteEdit);
+document.getElementById("noteForm").addEventListener("submit",function(e){e.preventDefault();var ti=document.getElementById("noteTitle").value.trim();if(!ti)return;
+  if(editingNoteId!==null){S.notes.forEach(function(x){if(x.id===editingNoteId){x.title=ti;x.body=document.getElementById("noteBody").value;x.kind=document.getElementById("noteKind").value;}});editingNoteId=null;setBanner("noteEditBanner",false);}
+  else{S.notes.push({id:Date.now(),title:ti,body:document.getElementById("noteBody").value,kind:document.getElementById("noteKind").value,date:todayKey});}
+  save();e.target.reset();renderNotes();toast(t("saved"));});
+function renderNotes(){var box=document.getElementById("notesList");box.innerHTML="";var list=S.notes.slice().sort(function(a,b){return b.id-a.id;});
+  if(!list.length){box.innerHTML='<p class="muted small">'+t("noData")+"</p>";return;}
+  list.forEach(function(n){var div=document.createElement("div");div.className="note";div.innerHTML='<span class="tag">'+esc(n.kind)+'</span> <span class="nt">'+esc(n.title)+'</span> <span class="muted small">'+esc(n.date)+"</span>"+(n.body?"<div>"+esc(n.body)+"</div>":"");div.appendChild(actionBtns(function(){editingNoteId=n.id;document.getElementById("noteTitle").value=n.title;document.getElementById("noteBody").value=n.body||"";document.getElementById("noteKind").value=n.kind;setBanner("noteEditBanner",true);document.getElementById("noteTitle").focus();window.scrollTo({top:0,behavior:"smooth"});},function(){if(editingNoteId===n.id)cancelNoteEdit();S.notes=S.notes.filter(function(x){return x.id!==n.id;});save();renderNotes();}));box.appendChild(div);});}
+var editingBookId=null;
+function cancelBookEdit(){editingBookId=null;setBanner("bookEditBanner",false);document.getElementById("bookForm").reset();}
+document.getElementById("bookCancelEdit").addEventListener("click",cancelBookEdit);
+document.getElementById("bookForm").addEventListener("submit",function(e){e.preventDefault();var ti=document.getElementById("bookTitle").value.trim();if(!ti)return;
+  if(editingBookId!==null){S.books.forEach(function(x){if(x.id===editingBookId){x.title=ti;x.pages=parseInt(document.getElementById("bookPages").value)||x.pages;}});editingBookId=null;setBanner("bookEditBanner",false);}
+  else{S.books.push({id:Date.now(),title:ti,pages:parseInt(document.getElementById("bookPages").value)||0,read:0});}
+  save();e.target.reset();renderBooks();toast(t("saved"));});
+function renderBooks(){var box=document.getElementById("booksList");if(!S.books.length){box.innerHTML='<p class="muted small">'+t("noData")+"</p>";return;}
+  box.innerHTML="";S.books.forEach(function(bk){var pct=bk.pages?Math.round(bk.read/bk.pages*100):0;var div=document.createElement("div");div.className="note";
+    div.innerHTML='<span class="nt">'+esc(bk.title)+'</span> <span class="muted small">'+bk.read+" / "+bk.pages+" — "+pct+'%</span><div class="bar" style="margin:.45rem 0"><i style="width:'+pct+'%"></i></div>';
+    var row=document.createElement("div");row.className="row";row.innerHTML='<input type="number" min="0" value="'+bk.read+'" aria-label="pages" />';
+    var btn=document.createElement("button");btn.type="button";btn.className="btn small acc fixed";btn.textContent=t("readLbl");
+    btn.addEventListener("click",function(){bk.read=parseInt(row.querySelector("input").value)||0;save();renderBooks();});
+    row.appendChild(btn);div.appendChild(row);
+    div.appendChild(actionBtns(function(){editingBookId=bk.id;document.getElementById("bookTitle").value=bk.title;document.getElementById("bookPages").value=bk.pages||"";setBanner("bookEditBanner",true);document.getElementById("bookTitle").focus();},function(){if(editingBookId===bk.id)cancelBookEdit();S.books=S.books.filter(function(x){return x.id!==bk.id;});save();renderBooks();}));
+    box.appendChild(div);});}
+
+/* ============ Roadmap ============ */
+function renderPhases(){var L=S.settings.lang;document.getElementById("phasesBox").innerHTML=getPhases().map(function(ph,pi){var items=(L==="ar"?ph.ar:ph.en).map(function(it,ii){var key=pi+"-"+ii;var done=!!S.phaseDone[key];return '<div class="checkitem"><label><input type="checkbox" data-phase="'+key+'" '+(done?"checked":"")+' /><span>'+esc(it)+"</span></label></div>";}).join("");
+    return '<div class="card phase" style="margin-top:0"><h2>'+esc(L==="ar"?ph.arT:ph.enT)+"</h2>"+items+"</div>";}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-phase]"),function(cb){cb.addEventListener("change",function(){S.phaseDone[cb.getAttribute("data-phase")]=cb.checked;save();});});}
+
+/* ============ Control Panel: API keys, plan, categories, data ============ */
+var editingApiId=null,shownKeys={};
+function cancelApiEdit(){editingApiId=null;setBanner("apiEditBanner",false);document.getElementById("apiForm").reset();}
+document.getElementById("apiCancelEdit").addEventListener("click",cancelApiEdit);
+document.getElementById("apiForm").addEventListener("submit",function(e){e.preventDefault();var nm=document.getElementById("apiName").value.trim();var kv=document.getElementById("apiKeyVal").value.trim();if(!nm||!kv)return;
+  var data={name:nm,provider:document.getElementById("apiProvider").value.trim(),key:kv,note:document.getElementById("apiNote").value.trim()};
+  if(editingApiId!==null){S.apiKeys.forEach(function(x){if(x.id===editingApiId){x.name=data.name;x.provider=data.provider;x.key=data.key;x.note=data.note;}});editingApiId=null;setBanner("apiEditBanner",false);}
+  else{if(!S.apiKeys)S.apiKeys=[];S.apiKeys.push({id:Date.now(),name:data.name,provider:data.provider,key:data.key,note:data.note});}
+  save();e.target.reset();renderApiList();renderControlKpis();toast(t("saved"));});
+function maskKey(k){if(!k)return"";if(k.length<=8)return"••••••••";return"••••••••"+k.slice(-4);}
+function renderApiList(){var box=document.getElementById("apiList");if(!box)return;if(!S.apiKeys)S.apiKeys=[];
+  box.innerHTML="";if(!S.apiKeys.length){box.innerHTML='<p class="muted small">'+t("apiNone")+"</p>";return;}
+  S.apiKeys.slice().sort(function(a,b){return b.id-a.id;}).forEach(function(k){var div=document.createElement("div");div.className="note";
+    var shown=!!shownKeys[k.id];
+    div.innerHTML='<span class="nt">'+esc(k.name)+"</span>"+(k.provider?' <span class="tag">'+esc(k.provider)+"</span>":"")+'<div class="mono '+(shown?"":"keymask")+'" style="margin-top:.35rem">'+esc(shown?k.key:maskKey(k.key))+"</div>"+(k.note?'<div class="small muted">'+esc(k.note)+"</div>":"");
+    var acts=document.createElement("div");acts.className="item-actions";
+    var sh=document.createElement("button");sh.type="button";sh.className="btn small";sh.textContent=shown?t("apiHide"):t("apiShow");sh.addEventListener("click",function(){shownKeys[k.id]=!shownKeys[k.id];renderApiList();});
+    var cp=document.createElement("button");cp.type="button";cp.className="btn small";cp.textContent=t("apiCopy");cp.addEventListener("click",function(){var done=function(){toast(t("apiCopied"));};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(k.key).then(done).catch(done);}else{var ta=document.createElement("textarea");ta.value=k.key;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();}});
+    acts.appendChild(sh);acts.appendChild(cp);
+    var ed=document.createElement("button");ed.type="button";ed.className="btn small";ed.textContent="✎ "+t("editBtn");ed.addEventListener("click",function(){editingApiId=k.id;document.getElementById("apiName").value=k.name;document.getElementById("apiProvider").value=k.provider||"";document.getElementById("apiKeyVal").value=k.key;document.getElementById("apiNote").value=k.note||"";setBanner("apiEditBanner",true);document.getElementById("apiName").focus();window.scrollTo({top:0,behavior:"smooth"});});
+    var del=document.createElement("button");del.type="button";del.className="btn small danger";del.textContent="✕ "+t("deleteBtn");del.addEventListener("click",function(){confirmBtn(del,function(){if(editingApiId===k.id)cancelApiEdit();S.apiKeys=S.apiKeys.filter(function(x){return x.id!==k.id;});save();renderApiList();renderControlKpis();});});
+    acts.appendChild(ed);acts.appendChild(del);div.appendChild(acts);box.appendChild(div);});}
+function renderControlKpis(){var el=document.getElementById("controlKpis");if(!el)return;el.innerHTML=kpi(S.expenses.length,t("expCount"))+kpi(S.workouts.length,t("workoutsCount"))+kpi((S.apiKeys||[]).length,"API Keys")+kpi(getPhases().length,S.settings.lang==="ar"?"مراحل الخطة":"Plan phases");}
+function linesToArr(v){return String(v||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);}
+function renderPlanEditor(){var box=document.getElementById("planEditor");if(!box)return;var phases=getPhases();var hash=JSON.stringify(phases);if(box.dataset.hash===hash&&box.children.length)return;box.dataset.hash=hash;box.innerHTML="";
+  phases.forEach(function(ph,pi){var d=document.createElement("div");d.className="phase-edit";d.dataset.phaseIdx=pi;
+    d.innerHTML='<div class="row"><div><label class="small muted">'+t("phaseTitleAr")+'</label><input data-pf="arT" value="'+esc(ph.arT)+'" /></div><div><label class="small muted">'+t("phaseTitleEn")+'</label><input data-pf="enT" dir="ltr" style="text-align:left" value="'+esc(ph.enT)+'" /></div></div>'
+      +'<label class="small muted">'+t("phaseItemsAr")+'</label><textarea data-pf="ar" rows="4">'+esc((ph.ar||[]).join("\n"))+"</textarea>"
+      +'<label class="small muted">'+t("phaseItemsEn")+'</label><textarea data-pf="en" rows="4" dir="ltr" style="text-align:left">'+esc((ph.en||[]).join("\n"))+"</textarea>";
+    var del=document.createElement("button");del.type="button";del.className="btn small danger";del.style.marginTop=".6rem";del.textContent="✕ "+t("deletePhase");
+    del.addEventListener("click",function(){confirmBtn(del,function(){var cur=collectPlan();cur.splice(pi,1);S.settings.customPhases=cur;box.dataset.hash="";save();renderPhases();renderPlanEditor();renderControlKpis();});});
+    d.appendChild(del);box.appendChild(d);});}
+function collectPlan(){var box=document.getElementById("planEditor");var out=[];Array.prototype.forEach.call(box.querySelectorAll(".phase-edit"),function(d){function g(f){var el=d.querySelector('[data-pf="'+f+'"]');return el?el.value:"";}out.push({arT:g("arT").trim()||"—",enT:g("enT").trim()||"—",ar:linesToArr(g("ar")),en:linesToArr(g("en"))});});return out;}
+document.getElementById("addPhaseBtn").addEventListener("click",function(){var cur=collectPlan();cur.push({arT:"مرحلة جديدة",enT:"New phase",ar:[],en:[]});S.settings.customPhases=cur;document.getElementById("planEditor").dataset.hash="";save();renderPlanEditor();});
+document.getElementById("savePlanBtn").addEventListener("click",function(){S.settings.customPhases=collectPlan();document.getElementById("planEditor").dataset.hash="";save();renderPhases();renderPlanEditor();renderControlKpis();toast(t("saved"));});
+document.getElementById("resetPlanBtn").addEventListener("click",function(){S.settings.customPhases=null;S.phaseDone={};document.getElementById("planEditor").dataset.hash="";save();renderPhases();renderPlanEditor();renderControlKpis();toast(t("saved"));});
+function fillCatsEditor(){function set(id,arr){var el=document.getElementById(id);if(el&&document.activeElement!==el)el.value=(arr||[]).join("\n");}
+  set("catsExpAr",getCats("exp","ar"));set("catsExpEn",getCats("exp","en"));set("catsInvAr",getCats("inv","ar"));set("catsInvEn",getCats("inv","en"));set("catsMealAr",getCats("meal","ar"));set("catsMealEn",getCats("meal","en"));set("catsNoteAr",getCats("note","ar"));set("catsNoteEn",getCats("note","en"));}
+document.getElementById("saveCatsBtn").addEventListener("click",function(){function g(id){return linesToArr(document.getElementById(id).value);}var cc={exp:{ar:g("catsExpAr"),en:g("catsExpEn")},inv:{ar:g("catsInvAr"),en:g("catsInvEn")},meal:{ar:g("catsMealAr"),en:g("catsMealEn")},note:{ar:g("catsNoteAr"),en:g("catsNoteEn")}};var ok=true;Object.keys(cc).forEach(function(k){if(!cc[k].ar.length||!cc[k].en.length)ok=false;});if(!ok){toast(t("noData"));return;}S.settings.customCats=cc;save();fillSelects();renderAll();toast(t("saved"));});
+document.getElementById("resetCatsBtn").addEventListener("click",function(){S.settings.customCats=null;save();fillSelects();fillCatsEditor();renderAll();toast(t("saved"));});
+document.getElementById("exportBtn2").addEventListener("click",function(){var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="life-os-backup-"+todayKey+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);});
+document.getElementById("importFile2").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var parsed=JSON.parse(r.result);if(!parsed||!parsed.settings)throw new Error("bad");S=normalizeState(parsed);save();applyTheme();applyLang();renderAll();toast(t("saved"));}catch(err){toast(t("uploadErr"));}};r.readAsText(f);e.target.value="";});
+document.getElementById("wipeBtn").addEventListener("click",function(){document.getElementById("wipeConfirmWrap").style.display="inline";});
+document.getElementById("wipeConfirmBtn").addEventListener("click",function(){var keep={lang:S.settings.lang,theme:S.settings.theme};S=defState();S.settings.lang=keep.lang;S.settings.theme=keep.theme;save();document.getElementById("wipeConfirmWrap").style.display="none";document.getElementById("planEditor").dataset.hash="";applyTheme();applyLang();renderAll();toast(t("saved"));});
+function renderControl(){renderControlKpis();renderApiList();renderPlanEditor();fillCatsEditor();var fi=document.getElementById("apiFirebaseInfo");if(fi)fi.textContent="Firebase — "+firebaseConfig.projectId+" • "+(currentUser?currentUser.email:(S.settings.lang==="ar"?"وضع محلي / غير مسجل":"Local / not signed in"));}
+
+/* ============ Ask Gino (Gemini) ============ */
+function findGeminiKey(){if(!S.apiKeys||!S.apiKeys.length)return null;var hit=null;S.apiKeys.forEach(function(k){var s=((k.name||"")+" "+(k.provider||"")).toLowerCase();if(!hit&&(s.indexOf("gemini")>=0||s.indexOf("google")>=0||s.indexOf("life-os")>=0||s.indexOf("life os")>=0||s.indexOf("lifeos")>=0))hit=k;});if(hit)return hit;if(S.apiKeys.length===1)return S.apiKeys[0];return null;}
+function buildGinoContext(){var out=[];var d=curDay();
+  out.push("التاريخ النهاردة: "+todayKey+" — واليوم المعروض في التطبيق: "+curDate);
+  out.push("شيفت الشهر: "+S.settings.shift+" | نوع اليوم المعروض: "+(d.type||"work")+" | يوم طويل 12 ساعة: "+(isLongDay()?"أيوه":"لا"));
+  out.push("صلوات اليوم المعروض: "+PRAYERS.map(function(p){return p.ar+" "+pTime(p.k)+(d.prayers[p.k]?" (اتصلّت)":" (لسه)");}).join("، "));
+  if(d.tasks&&d.tasks.length)out.push("مهام اليوم المعروض:\n"+d.tasks.map(function(x){return (x.done?"✓ خلصت: ":"○ لسه: ")+x.txt;}).join("\n"));else out.push("مهام اليوم المعروض: مفيش مهام مسجلة.");
+  var r=d.review||{};if(r.mood||r.energy||r.sleep||r.win)out.push("مراجعة اليوم: المزاج "+(r.mood||"—")+"، الطاقة "+(r.energy||"—")+"/5، نوم امبارح "+(r.sleep||"—")+" ساعة، أهم إنجاز: "+(r.win||"—"));
+  out.push("جدول اليوم:\n"+buildTimeline().map(function(b){return b.tm+" — "+b.ar;}).join("\n"));
+  var me=monthExpenses();var tot=me.reduce(function(a,x){return a+x.amount;},0);var bud=S.settings.budget||0;
+  out.push("مصاريف الشهر الحالي ("+todayKey.slice(0,7)+"): الإجمالي "+fmt(tot)+" جنيه"+(bud?(" من ميزانية "+fmt(bud)+" جنيه — الباقي "+fmt(bud-tot)+" جنيه"): " (مفيش ميزانية شهرية محددة)")+" — عدد المصاريف "+me.length);
+  var byCat={};me.forEach(function(x){byCat[x.cat]=(byCat[x.cat]||0)+x.amount;});var catKeys=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];});
+  if(catKeys.length)out.push("المصاريف حسب التصنيف: "+catKeys.map(function(c){return c+" "+fmt(byCat[c])+" جنيه";}).join("، "));
+  var pmD=new Date();pmD.setMonth(pmD.getMonth()-1);var pym=pmD.toLocaleDateString("en-CA").slice(0,7);var lastTot=S.expenses.filter(function(x){return (x.date||"").slice(0,7)===pym;}).reduce(function(a,x){return a+x.amount;},0);
+  out.push("إجمالي مصاريف الشهر اللي فات ("+pym+"): "+fmt(lastTot)+" جنيه");
+  if(S.expenses.length){var recent=S.expenses.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");}).slice(0,8);out.push("أحدث المصاريف:\n"+recent.map(function(x){return "- "+x.title+": "+fmt(x.amount)+" جنيه ("+x.cat+"، "+(x.date||"")+")";}).join("\n"));}
+  if(S.investments.length){var ti=S.investments.reduce(function(a,x){return a+x.inn;},0),tn=S.investments.reduce(function(a,x){return a+x.now;},0);out.push("الاستثمارات: إجمالي اللي اتحط "+fmt(ti)+" جنيه، القيمة الحالية "+fmt(tn)+" جنيه، صافي المكسب/الخسارة "+fmt(tn-ti)+" جنيه");out.push(S.investments.map(function(x){return "- "+x.name+" ("+x.type+"): اتحط "+fmt(x.inn)+" وبقى "+fmt(x.now);}).join("\n"));}else out.push("الاستثمارات: مفيش استثمارات مسجلة.");
+  if(S.workouts.length){var ws=S.workouts.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");}).slice(0,5);out.push("آخر التمارين:\n"+ws.map(function(w){return "- "+w.muscle+" ("+(w.date||"")+")"+(w.notes?": "+w.notes:"");}).join("\n"));}
+  if(d.meals&&d.meals.length)out.push("وجبات اليوم المعروض: "+d.meals.map(function(m){return m.type+": "+m.name;}).join("، "));
+  if(d.weight)out.push("وزن اليوم المعروض: "+d.weight+" كجم");
+  out.push("أيام الجيم في الأسبوع: "+S.settings.gymDays.map(function(x){return DAYS_AR[x];}).join("، "));
+  if(S.notes.length){var ns=S.notes.slice().sort(function(a,b){return b.id-a.id;}).slice(0,6);out.push("آخر النوتس والأفكار:\n"+ns.map(function(n){return "- ["+n.kind+"] "+n.title+(n.body?": "+String(n.body).slice(0,120):"");}).join("\n"));}
+  if(S.books.length)out.push("الكتب: "+S.books.map(function(b){return b.title+" (قريت "+b.read+" من "+b.pages+" صفحة)";}).join("، "));
+    var phs=getPhases();out.push("خطة الطريق (المراحل وبنودها، ✓ = خلص):\n"+phs.map(function(ph,pi){return ph.arT+":\n"+(ph.ar||[]).map(function(it,ii){return (S.phaseDone[pi+"-"+ii]?"✓ ":"○ ")+it;}).join("\n");}).join("\n"));
+  var txt=out.join("\n");return txt.length>7000?txt.slice(0,7000):txt;}
+function ginoSystemPrompt(){var base;if(S.settings.lang==="en"){base="You are Gino, the friendly personal assistant of this app's owner, inside his Life OS app. Answer his questions using ONLY the app data provided below. Never invent numbers or facts that are not there; if something is not recorded, say plainly that it is not logged in the app. Reply in the same language as his question. Keep answers concise, useful and friendly, and use the numbers exactly as given (money is in EGP). If he asks a general question unrelated to his data, answer it briefly and normally.";}else{base="انت «جينو»، المساعد الشخصي الودود لصاحب التطبيق، وبتتكلم جوه تطبيق Life OS بتاعه. جاوب على أسئلته باستخدام بيانات التطبيق اللي تحت دي بس. ممنوع تخترع أرقام أو معلومات مش موجودة؛ لو المعلومة مش مسجلة قول بصراحة إنها مش مسجلة في التطبيق. رد بنفس لغة سؤاله، ولو سأل بالعربي رد بعربي مصري بسيط وودود. خليك مختصر ومفيد، واستخدم الأرقام زي ما هي بالظبط (الفلوس بالجنيه). لو سألك سؤال عام بره بياناته، جاوب عادي باختصار.";}
+  return base+"\n\n=== بيانات التطبيق الحالية ===\n"+buildGinoContext();}
+function callGemini(apiKey,contents){var models=["gemini-2.5-flash","gemini-2.0-flash","gemini-1.5-flash"];
+  function attempt(i){return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+models[i]+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},body:JSON.stringify({systemInstruction:{parts:[{text:ginoSystemPrompt()}]},contents:contents,generationConfig:{temperature:0.6,maxOutputTokens:1200}})})
+    .then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(r.status===404&&i<models.length-1)return attempt(i+1);if(!r.ok)throw {status:r.status,body:j};return j;});});}
+  return attempt(0);}
+function renderGinoMessages(){var box=document.getElementById("ginoChatBox");if(!box)return;var list=S.ginoChat||[];
+  if(!list.length){box.innerHTML='<p class="muted small">'+t("ginoEmpty")+"</p>";return;}
+  box.innerHTML=list.map(function(m){return '<div class="msg '+(m.r==="u"?"user":"bot")+'">'+esc(m.x)+"</div>";}).join("");box.scrollTop=box.scrollHeight;}
+function renderGino(){var nk=document.getElementById("ginoNoKey");if(!nk)return;var key=findGeminiKey();var ready=document.getElementById("ginoReady");var card=document.getElementById("ginoChatCard");var sugg=document.getElementById("ginoSuggWrap");
+  if(key){nk.style.display="none";ready.style.display="block";ready.innerHTML="<strong>"+esc(t("ginoReady"))+":</strong> "+esc(key.name||"Gemini")+' <span class="mono keymask">'+esc(maskKey(key.key))+"</span>";card.style.display="";sugg.style.display="";}
+  else{nk.style.display="block";ready.style.display="none";card.style.display="none";sugg.style.display="none";}
+  renderGinoMessages();
+  var chips=document.getElementById("ginoChips");if(chips){chips.innerHTML="";["sugg1","sugg2","sugg3","sugg4","sugg5","sugg6"].forEach(function(k){var b=document.createElement("button");b.type="button";b.className="btn small";b.textContent=t(k);b.addEventListener("click",function(){ginoAsk(t(k));});chips.appendChild(b);});}}
+function ginoShowErr(msg){var e=document.getElementById("ginoError");if(!e)return;if(!msg){e.textContent="";e.classList.remove("show");return;}e.textContent=msg;e.classList.add("show");}
+var ginoBusy=false;
+function ginoAsk(q){q=(q||"").trim();if(!q||ginoBusy)return;var key=findGeminiKey();if(!key){renderGino();return;}
+  if(!S.ginoChat)S.ginoChat=[];S.ginoChat.push({r:"u",x:q});if(S.ginoChat.length>40)S.ginoChat=S.ginoChat.slice(-40);save();renderGinoMessages();ginoShowErr("");
+  ginoBusy=true;var btn=document.getElementById("ginoSendBtn");var oldTxt=btn.textContent;btn.disabled=true;btn.textContent=t("ginoThinking");
+  var box=document.getElementById("ginoChatBox");var th=document.createElement("div");th.className="msg bot thinking";th.textContent=t("ginoThinking");box.appendChild(th);box.scrollTop=box.scrollHeight;
+  var contents=S.ginoChat.slice(-10).map(function(m){return {role:m.r==="u"?"user":"model",parts:[{text:m.x}]};});
+  callGemini(key.key,contents).then(function(j){var txt="";try{txt=j.candidates[0].content.parts.map(function(p){return p.text||"";}).join("");}catch(e){}
+    if(!txt)throw {status:0};
+    S.ginoChat.push({r:"g",x:txt});if(S.ginoChat.length>40)S.ginoChat=S.ginoChat.slice(-40);save();})
+  .catch(function(err){if(err&&err.status===429)ginoShowErr(t("ginoErrQuota"));else if(err&&(err.status===400||err.status===401||err.status===403))ginoShowErr(t("ginoErrKey"));else ginoShowErr(t("ginoErrNet"));})
+  .then(function(){ginoBusy=false;btn.disabled=false;btn.textContent=oldTxt;renderGinoMessages();});}
+document.getElementById("ginoForm").addEventListener("submit",function(e){e.preventDefault();var inp=document.getElementById("ginoInput");var q=inp.value;inp.value="";ginoAsk(q);});
+document.getElementById("ginoInput").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();var q=e.target.value;e.target.value="";ginoAsk(q);}});
+document.getElementById("ginoGoControl").addEventListener("click",function(){curView="control";renderTabs();showView();});
+document.getElementById("ginoClearBtn").addEventListener("click",function(){confirmBtn(this,function(){S.ginoChat=[];save();renderGinoMessages();ginoShowErr("");});});
+
+/* ============ Control accordion (minimize sections) ============ */
+function initControlAccordion(){var cards=document.querySelectorAll("#view-control > .card");
+  Array.prototype.forEach.call(cards,function(card,idx){if(idx===0)return;var h=card.querySelector("h2");if(!h)return;
+    if(card.dataset.acc){if(!h.querySelector(".collapse-btn")){var rb=document.createElement("button");rb.type="button";rb.className="collapse-btn";rb.textContent=card.classList.contains("open")?"\u25b4":"\u25be";rb.setAttribute("aria-label","toggle section");h.classList.add("collapse-head");h.appendChild(rb);}return;}
+    card.dataset.acc="1";card.classList.add("collapsible");
+    var body=document.createElement("div");body.className="collapse-body";var nodes=[];
+    Array.prototype.forEach.call(card.childNodes,function(n){if(n!==h)nodes.push(n);});
+    nodes.forEach(function(n){body.appendChild(n);});card.appendChild(body);
+    var btn=document.createElement("button");btn.type="button";btn.className="collapse-btn";btn.textContent="\u25be";btn.setAttribute("aria-label","toggle section");
+    h.classList.add("collapse-head");h.appendChild(btn);
+    h.addEventListener("click",function(){var wasOpen=card.classList.contains("open");
+      Array.prototype.forEach.call(cards,function(c){c.classList.remove("open");var b=c.querySelector(".collapse-btn");if(b)b.textContent="\u25be";});
+      if(!wasOpen){card.classList.add("open");var sb=card.querySelector(".collapse-btn");if(sb)sb.textContent="\u25b4";}});
+  });}
+
+/* ============ Auth ============ */
+function showAuth(showForm){var ov=document.getElementById("authOverlay");ov.classList.remove("hidden");document.getElementById("authChecking").style.display=showForm?"none":"block";document.getElementById("authFormWrap").style.display=showForm?"block":"none";}
+function hideAuth(){document.getElementById("authOverlay").classList.add("hidden");}
+function authErr(msg){var e=document.getElementById("authError");if(!msg){e.textContent="";e.classList.remove("show");return;}e.textContent=msg;e.classList.add("show");}
+function friendlyAuthErr(err){var c=err&&err.code?err.code:"";var ar=S&&S.settings.lang==="ar";
+  var map={"auth/invalid-email":ar?"الإيميل مش مظبوط.":"Invalid email address.","auth/user-not-found":ar?"مفيش حساب بالإيميل ده — جرّب إنشاء حساب جديد.":"No account with this email — try creating a new account.","auth/wrong-password":ar?"كلمة المرور غلط.":"Wrong password.","auth/invalid-credential":ar?"الإيميل أو كلمة المرور غلط.":"Email or password is incorrect.","auth/email-already-in-use":ar?"الإيميل ده مسجل قبل كده — جرّب تسجيل الدخول.":"This email is already registered — try signing in.","auth/weak-password":ar?"كلمة المرور ضعيفة — خليها 6 حروف أو أكتر.":"Password is too weak — use 6+ characters.","auth/network-request-failed":ar?"مفيش اتصال بالنت دلوقتي — بياناتك محفوظة على الجهاز وهتتزامن لما النت يرجع.":"No connection right now — your data is saved on this device and will sync when you are back online.","auth/popup-closed-by-user":ar?"نافذة Google اتقفلت قبل ما تخلص.":"The Google window was closed before finishing.","auth/unauthorized-domain":ar?"الدومين ده مش مصرح بيه في Firebase — ضيف دومين الموقع في Firebase Console في Authorized domains.":"This domain is not authorized in Firebase — add the site domain under Authorized domains in the Firebase Console."};
+  return map[c]||(err&&err.message)||String(err||"Error");}
+function setAuthMode(m){authMode=m;document.getElementById("tabLogin").classList.toggle("on",m==="login");document.getElementById("tabSignup").classList.toggle("on",m==="signup");document.getElementById("authSubmit").textContent=(m==="signup"?t("authCreate"):t("authLogin"));document.getElementById("authPass").setAttribute("autocomplete",m==="signup"?"new-password":"current-password");authErr("");}
+document.getElementById("tabLogin").addEventListener("click",function(){setAuthMode("login");});
+document.getElementById("tabSignup").addEventListener("click",function(){setAuthMode("signup");});
+document.getElementById("authForm").addEventListener("submit",function(e){e.preventDefault();authErr("");
+  if(!fbReady){authErr(S.settings.lang==="ar"?"خدمة تسجيل الدخول مش متاحة دلوقتي (مفيش نت؟) — تقدر تكمل بالوضع المحلي.":"Sign-in is unavailable right now (offline?) — you can continue in local mode.");return;}
+  var email=document.getElementById("authEmail").value.trim();var pass=document.getElementById("authPass").value;
+  var btn=document.getElementById("authSubmit");btn.disabled=true;
+  var p=authMode==="signup"?fbAuth.createUserWithEmailAndPassword(email,pass):fbAuth.signInWithEmailAndPassword(email,pass);
+  p.then(function(){btn.disabled=false;}).catch(function(err){btn.disabled=false;authErr(friendlyAuthErr(err));});});
+document.getElementById("googleBtn").addEventListener("click",function(){authErr("");
+  if(!fbReady){authErr(S.settings.lang==="ar"?"تسجيل Google مش متاح دلوقتي — تقدر تكمل بالوضع المحلي.":"Google sign-in is unavailable right now — you can continue in local mode.");return;}
+  var prov=new firebase.auth.GoogleAuthProvider();
+  fbAuth.signInWithPopup(prov).catch(function(err){if(err&&err.code==="auth/popup-blocked"){fbAuth.signInWithRedirect(prov);}else{authErr(friendlyAuthErr(err));}});});
+document.getElementById("forgotBtn").addEventListener("click",function(){var email=document.getElementById("authEmail").value.trim();
+  if(!email){authErr(t("authNeedEmail"));return;}if(!fbReady)return;
+  fbAuth.sendPasswordResetEmail(email).then(function(){authErr("");toast(t("authResetSent"));}).catch(function(err){authErr(friendlyAuthErr(err));});});
+document.getElementById("offlineBtn").addEventListener("click",function(){offlineMode=true;hideAuth();setSyncBadge("off");});
+document.getElementById("logoutBtn").addEventListener("click",function(){if(fbAuth)fbAuth.signOut();});
+function initAuth(){
+  if(!fbReady){showAuth(true);setSyncBadge("off");return;}
+  setSyncBadge("login");showAuth(false);
+  setTimeout(function(){try{var ov=document.getElementById("authOverlay");if(!currentUser&&ov&&!ov.classList.contains("hidden")&&document.getElementById("authFormWrap").style.display==="none")showAuth(true);}catch(e){try{showAuth(true);}catch(_e){}}},4000);
+  try{
+  fbAuth.onAuthStateChanged(function(user){
+    if(user){var firstLogin=!currentUid;currentUser=user;currentUid=user.uid;offlineMode=false;
+      document.getElementById("userChip").style.display="flex";document.getElementById("userEmail").textContent=user.email||"";
+      if(firstLogin){try{load();applyTheme();applyLang();renderAll();}catch(e){if(window.console&&console.error)console.error(e);}}
+      hideAuth();subscribeCloud();setSyncBadge("busy");
+    }else{currentUser=null;currentUid=null;if(unsubCloud){unsubCloud();unsubCloud=null;}
+      document.getElementById("userChip").style.display="none";
+      if(!offlineMode){S=defState();saveLocal();try{applyTheme();applyLang();renderAll();}catch(e){if(window.console&&console.error)console.error(e);}showAuth(true);}
+      setSyncBadge(offlineMode?"off":"login");}
+  });
+  }catch(e){showAuth(true);}
+  try{fbAuth.getRedirectResult().catch(function(err){if(err)authErr(friendlyAuthErr(err));});}catch(e){}
+}
+
+/* ============ Init ============ */
+function safeRender(fn){try{fn();}catch(e){if(window.console&&console.error)console.error(e);}}
+function renderAll(){safeRender(initControlAccordion);safeRender(syncDayControls);safeRender(fetchPrayers);safeRender(renderTimeline);safeRender(renderTasks);safeRender(renderReview);safeRender(renderKpis);safeRender(renderWeek);safeRender(renderMoney);safeRender(renderInv);safeRender(renderHealth);safeRender(renderNotes);safeRender(renderBooks);safeRender(renderPhases);safeRender(renderControl);safeRender(renderGino);}
+document.getElementById("expDate").value=todayKey;document.getElementById("woDate").value=todayKey;document.getElementById("mealDate").value=todayKey;
+try{applyTheme();}catch(e){if(window.console&&console.error)console.error(e);}
+try{applyLang();}catch(e){if(window.console&&console.error)console.error(e);}
+try{renderTabs();}catch(e){if(window.console&&console.error)console.error(e);}
+try{showView();}catch(e){if(window.console&&console.error)console.error(e);}
+try{renderAll();}catch(e){if(window.console&&console.error)console.error(e);}
+try{tickCountdown();}catch(e){if(window.console&&console.error)console.error(e);}
+try{initAuth();}catch(e){if(window.console&&console.error)console.error(e);try{showAuth(true);}catch(_e){}}
+</script>
+</body>
+</html>
